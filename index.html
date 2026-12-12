@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANGABUYE SMART - Mfumo wa Shule</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f2942; margin: 0; padding: 0; color: #333; }
+        .auth-wrapper { max-width: 430px; margin: 40px auto; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .school-header { text-align: center; border-bottom: 2px solid #edf2f7; padding-bottom: 15px; margin-bottom: 20px; }
+        .school-header h1 { color: #1a365d; margin: 0; font-size: 24px; letter-spacing: 1px; }
+        .school-header p { margin: 4px 0; font-size: 13px; color: #4a5568; }
+        .motto { font-style: italic; color: #2b6cb0 !important; font-weight: bold; }
+        label { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; color: #2d3748; }
+        input, select { width: 100%; padding: 11px; margin-top: 5px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: #2b6cb0; outline: none; }
+        .btn { width: 100%; padding: 12px; margin-top: 18px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-primary { background-color: #1a365d; color: white; }
+        .btn-primary:hover { background-color: #2b6cb0; }
+        .btn-secondary { background-color: #edf2f7; color: #1a365d; margin-top: 10px; }
+        .links-row { display: flex; justify-content: space-between; margin-top: 12px; font-size: 13px; }
+        .links-row a { color: #2b6cb0; text-decoration: none; cursor: pointer; font-weight: 600; }
+        .hidden { display: none !important; }
+        .alert-box { padding: 10px; border-radius: 6px; margin-top: 15px; font-size: 13px; background: #ebf8ff; color: #2c5282; border-left: 4px solid #3182ce; }
+        
+        /* Dashibodi ya IT ya Uthibitisho */
+        .dashboard { max-width: 1050px; margin: 20px auto; background: #f7fafc; min-height: 90vh; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .topbar { background: #1a365d; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .content { padding: 25px; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 15px; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+        th { background: #2b6cb0; color: white; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; color: white; margin-right: 4px; }
+        .bg-green { background: #38a169; }
+        .bg-whatsapp { background: #25D366; }
+        .bg-sms { background: #3182ce; }
+        .bg-email { background: #dd6b20; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. UKURASA WA KUINGIA (LOGIN) - BILA CHEO -->
+    <div id="loginView" class="auth-wrapper">
+        <div class="school-header">
+            <h1>SANGABUYE SMART</h1>
+            <p>Shule ya Sekondari Sangabuye</p>
+            <p>S.L.P 11898, Ilemela - Mwanza</p>
+            <p class="motto">"Elimu kwa Ukombozi"</p>
+        </div>
+
+        <label>Namba ya Simu au Barua Pepe (Email):</label>
+        <input type="text" id="loginId" placeholder="Mfano: 0754000000 au jina@gmail.com">
+
+        <label>Nenosiri (Password):</label>
+        <input type="password" id="loginPass" placeholder="Ingiza nenosiri lako">
+
+        <div class="links-row">
+            <span></span>
+            <a onclick="onyeshaSehemu('forgotView')">Umesahau Nenosiri? (OTP)</a>
+        </div>
+
+        <button class="btn btn-primary" onclick="fanyaLogin()">INGIA KWENYE MFUMO</button>
+        <button class="btn btn-secondary" onclick="onyeshaSehemu('registerView')">Mtumiaji Mpya? Jisajili Hapa</button>
+        
+        <div class="alert-box">
+            <strong>Majaribio ya IT:</strong> Tumia <code>it@sangabuye.ac.tz</code> na nenosiri <code>admin123</code> kuingia kama IT na kuthibitisha watumiaji wapya.
+        </div>
+    </div>
+
+    <!-- 2. UKURASA WA KUJISAJILI MWENYEWE (SELF-REGISTRATION) -->
+    <div id="registerView" class="auth-wrapper hidden">
+        <div class="school-header">
+            <h1>USAJILI WA MTUMIAJI</h1>
+            <p>SANGABUYE SMART - Ilemela, Mwanza</p>
+        </div>
+
+        <label>Jina Kamili:</label>
+        <input type="text" id="regName" placeholder="Mfano: Mwl. Joseph Maganga">
+
+        <label>Namba ya Simu (Kwa ajili ya SMS & WhatsApp):</label>
+        <input type="tel" id="regPhone" placeholder="Mfano: 255754123456">
+
+        <label>Barua Pepe (Email):</label>
+        <input type="email" id="regEmail" placeholder="Mfano: joseph@gmail.com">
+
+        <label>Idara / Cheo Unachoomba:</label>
+        <select id="regRole">
+            <option value="Mtaaluma">Mtaaluma (Academic Office)</option>
+            <option value="Mkuu wa Shule">Mkuu wa Shule</option>
+            <option value="Makamu Mkuu">Makamu wa Mkuu wa Shule</option>
+            <option value="Mhasibu">Mhasibu</option>
+            <option value="Maabara">Mkuu wa Maabara</option>
+            <option value="Mkutubi">Mkutubi</option>
+            <option value="Hostel">Mlezi wa Kambi na Hostel</option>
+            <option value="Nidhamu">Nidhamu</option>
+            <option value="Mazingira">Mazingira</option>
+            <option value="Michezo">Michezo</option>
+            <option value="Mwalimu">Mwalimu (Staff)</option>
+            <option value="Mwanafunzi">Mwanafunzi</option>
+            <option value="Mzazi">Mzazi</option>
+        </select>
+
+        <label>Tengeneza Nenosiri:</label>
+        <input type="password" id="regPass" placeholder="Weka nenosiri imara">
+
+        <button class="btn btn-primary" onclick="tumaMaombiUsajili()">TUMA MAOMBI KWA IT</button>
+        <button class="btn btn-secondary" onclick="onyeshaSehemu('loginView')">Rudi Kwenye Login</button>
+    </div>
+
+    <!-- 3. UKURASA WA OTP (KUSAHAU NENOSIRI) -->
+    <div id="forgotView" class="auth-wrapper hidden">
+        <div class="school-header">
+            <h1>RUDISHA NENOSIRI (OTP)</h1>
+            <p>SANGABUYE SMART</p>
+        </div>
+
+        <div id="stepRequestOtp">
+            <label>Weka Namba ya Simu au Email Yako Iliyosajiliwa:</label>
+            <input type="text" id="otpTarget" placeholder="Mfano: 255754123456 au email">
+            <button class="btn btn-primary" onclick="tengenezaNaTumaOtp()">TUMA NAMBA YA OTP</button>
+        </div>
+
+        <div id="stepVerifyOtp" class="hidden">
+            <div class="alert-box" id="otpStatusMsg"></div>
+            <label>Ingiza Namba ya OTP (Tarakimu 6):</label>
+            <input type="text" id="otpInput" placeholder="Mfano: 482910" maxlength="6">
+
+            <label>Weka Nenosiri Jipya:</label>
+            <input type="password" id="newPass" placeholder="Nenosiri jipya">
+
+            <label>Thibitisha Nenosiri Jipya:</label>
+            <input type="password" id="confirmNewPass" placeholder="Rudia nenosiri jipya">
+
+            <button class="btn btn-primary" onclick="thibitishaOtpNaBadiliPass()">THIBITISHA & BADILI NENOSIRI</button>
+        </div>
+
+        <button class="btn btn-secondary" onclick="onyeshaSehemu('loginView')">Rudi Kwenye Login</button>
+    </div>
+
+    <!-- HAPA NDIPO FUNGU LA 2 (DASHIBODI YA IT) LITAINGIA -->
+    <!-- 4. DASHIBODI YA IT (UTHIBITISHO WA USAJILI & MAWASILIANO) -->
+    <div id="itDashboardView" class="dashboard hidden">
+        <div class="topbar">
+            <div>
+                <strong>SANGABUYE SMART</strong> | Paneli ya Msimamizi wa Mfumo (IT)
+            </div>
+            <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
+        </div>
+
+        <div class="content">
+            <h2 style="color:#1a365d; margin-top:0;">Maombi ya Usajili wa Watumiaji Wapya</h2>
+            <p style="font-size:14px; color:#4a5568;">Thibitisha mtumiaji mpya na mtumie taarifa kupitia <strong>WhatsApp</strong>, <strong>Email</strong>, au <strong>SMS ya kawaida</strong> (kupitia laini ya simu iliyounganishwa).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jina Kamili</th>
+                        <th>Simu & Email</th>
+                        <th>Cheo Alichoomba</th>
+                        <th>Hali</th>
+                        <th>Hatua za IT (Thibitisha & Tuma Ujumbe)</th>
+                    </tr>
+                </thead>
+                <tbody id="itUsersTable">
+                    <!-- Watumiaji waliojisajili wataonekana hapa -->
+                </tbody>
+            </table>
+
+            <div class="alert-box" style="margin-top:25px;">
+                <strong>Hali ya Muunganisho wa SMS Gateway (Simu ya IT):</strong> 
+                <span id="smsGatewayStatus">Inasubiri muunganisho wa Firebase + MIT App Inventor (Kwa sasa SMS zinatumwa moja kwa moja kupitia app ya SMS ya kifaa chako au foleni ya mtandao).</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. DASHIBODI YA WATUMIAJI WENGINE BAADA YA KUTHIBITISHWA -->
+    <div id="generalUserView" class="dashboard hidden">
+        <div class="topbar">
+            <div>
+                <strong>SANGABUYE SMART</strong> | <span id="welcomeUserBanner"></span>
+            </div>
+            <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
+        </div>
+        <div class="content">
+            <h2 id="userRoleHeading" style="color:#1a365d;">Karibu Kwenye Mfumo</h2>
+            <p>Akaunti yako imethibitishwa na IT. Hapa ndipo sehemu yako ya kazi (kama Mtaaluma, Mhasibu, Maabara, n.k.) itakapoonekana.</p>
+        </div>
+    </div>
+    <script>
+        // Hifadhi ya watumiaji (Itaunganishwa na Firebase kwenye hatua inayofuata)
+        let mfumoUsers = JSON.parse(localStorage.getItem('sangabuye_users')) || [
+            {
+                name: "Msimamizi wa IT",
+                phone: "255700000000",
+                email: "it@sangabuye.ac.tz",
+                role: "IT",
+                pass: "admin123",
+                status: "Approved"
+            }
+        ];
+
+        let currentOtpData = null;
+
+        function hifadhiData() {
+            localStorage.setItem('sangabuye_users', JSON.stringify(mfumoUsers));
+        }
+
+        function onyeshaSehemu(sehemuId) {
+            ['loginView', 'registerView', 'forgotView', 'itDashboardView', 'generalUserView'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sehemuId).classList.remove('hidden');
+        }
+
+        // 1. KUJISAJILI MWENYEWE (SELF-REGISTRATION)
+        function tumaMaombiUsajili() {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const role = document.getElementById('regRole').value;
+            const pass = document.getElementById('regPass').value.trim();
+
+            if (!name || !phone || !email || !pass) {
+                alert("Tafadhali jaza taarifa zote kikamilifu.");
+                return;
+            }
+
+            const ipoTayari = mfumoUsers.find(u => u.phone === phone || u.email === email);
+            if (ipoTayari) {
+                alert("Namba ya simu au Email hii imeshatumika kujisajili.");
+                return;
+            }
+
+            mfumoUsers.push({
+                name: name,
+                phone: phone,
+                email: email,
+                role: role,
+                pass: pass,
+                status: "Pending" // Inasubiri IT athibitishe
+            });
+
+            hifadhiData();
+            alert("Hongera " + name + "! Maombi yako yametumwa kwa IT. Utapokea ujumbe kwenye SMS, WhatsApp, na Email pindi yatakapothibitishwa.");
+            
+            document.getElementById('regName').value = "";
+            document.getElementById('regPhone').value = "";
+            document.getElementById('regEmail').value = "";
+            document.getElementById('regPass').value = "";
+            onyeshaSehemu('loginView');
+        }
+
+        // 2. KUINGIA KWENYE MFUMO (LOGIN BILA CHEO)
+        function fanyaLogin() {
+            const loginId = document.getElementById('loginId').value.trim();
+            const loginPass = document.getElementById('loginPass').value.trim();
+
+            const user = mfumoUsers.find(u => (u.phone === loginId || u.email.toLowerCase() === loginId.toLowerCase()) && u.pass === loginPass);
+
+            if (!user) {
+                alert("Namba ya simu/Email au Nenosiri si sahihi!");
+                return;
+            }
+
+            if (user.status !== "Approved") {
+                alert("Akaunti yako bado inasubiri uthibitisho wa IT. Tafadhali wasiliana na IT wa Shule ya Sekondari Sangabuye.");
+                return;
+            }
+
+            if (user.role === "IT") {
+                onyeshaSehemu('itDashboardView');
+                onyeshaOrodhaYaIT();
+            } else {
+                onyeshaSehemu('generalUserView');
+                document.getElementById('welcomeUserBanner').innerText = user.name + " (" + user.role + ")";
+                document.getElementById('userRoleHeading').innerText = "Ofisi ya " + user.role + " - SANGABUYE SMART";
+            }
+        }
+
+        function tokaMfumo() {
+            document.getElementById('loginPass').value = "";
+            onyeshaSehemu('loginView');
+        }
+
+        // 3. PANELI YA IT: KUTHIBITISHA NA KUTUMA SMS, WHATSAPP, EMAIL
+        function onyeshaOrodhaYaIT() {
+            const tbody = document.getElementById('itUsersTable');
+            tbody.innerHTML = "";
+
+            mfumoUsers.forEach((u, index) => {
+                if (u.role === "IT") return;
+
+                const statusBadge = u.status === "Approved" 
+                    ? `<span style="color:green; font-weight:bold;">Imethibitishwa</span>` 
+                    : `<span style="color:orange; font-weight:bold;">Inasubiri Idhini</span>`;
+
+                const ujumbe = `Habari ${u.name}, akaunti yako ya SANGABUYE SMART (Shule ya Sekondari Sangabuye) kama ${u.role} imethibitishwa na IT. Sasa unaweza kuingia kwenye mfumo.`;
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${u.name}</strong></td>
+                        <td>Simu: ${u.phone}<br>Email: ${u.email}</td>
+                        <td>${u.role}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            ${u.status === "Pending" ? `<button class="btn-sm bg-green" onclick="thibitishaMtumiaji(${index})">Thibitisha</button>` : ''}
+                            <button class="btn-sm bg-whatsapp" onclick="tumaWhatsApp('${u.phone}', '${ujumbe}')">WhatsApp</button>
+                            <button class="btn-sm bg-sms" onclick="tumaSMS('${u.phone}', '${ujumbe}')">SMS</button>
+                            <button class="btn-sm bg-email" onclick="tumaEmail('${u.email}', '${ujumbe}')">Email</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function thibitishaMtumiaji(index) {
+            mfumoUsers[index].status = "Approved";
+            hifadhiData();
+            onyeshaOrodhaYaIT();
+            alert("Mtumiaji " + mfumoUsers[index].name + " amethibitishwa! Bonyeza vitufe vya WhatsApp, SMS, au Email kumtumia taarifa.");
+        }
+
+        function tumaWhatsApp(phone, ujumbe) {
+            const cleanPhone = phone.replace(/[^0-9]/g, '');
+            const url = `https://wa.me{cleanPhone}?text=${encodeURIComponent(ujumbe)}`;
+            window.open(url, '_blank');
+        }
+
+        function tumaSMS(phone, ujumbe) {
+            // Hapa tutaunganisha na Firebase ili MIT App Inventor itume SMS moja kwa moja bila kubonyeza
+            // Kwa sasa inafungua mfumo wa SMS wa kifaa chako
+            const url = `sms:${phone}?body=${encodeURIComponent(ujumbe)}`;
+            window.open(url, '_blank');
+        }
+
+        function tumaEmail(email, ujumbe) {
+            const subject = "Uthibitisho wa Akaunti - SANGABUYE SMART";
+            const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(ujumbe)}`;
+            window.open(url, '_blank');
+        }
+
+        // 4. MFUMO WA OTP (KUSAHAU NENOSIRI)
+        function tengenezaNaTumaOtp() {
+            const target = document.getElementById('otpTarget').value.trim();
+            const userIndex = mfumoUsers.findIndex(u => u.phone === target || u.email.toLowerCase() === target.toLowerCase());
+
+            if (userIndex === -1) {
+                alert("Samahani, namba ya simu au Email hii haijasajiliwa kwenye mfumo.");
+                return;
+            }
+
+            // Tengeneza OTP ya tarakimu 6
+            const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            currentOtpData = { userIndex: userIndex, code: otpCode, used: false };
+
+            const user = mfumoUsers[userIndex];
+            const otpMsg = `SANGABUYE SMART: Namba yako ya siri (OTP) ya kubadili nenosiri ni ${otpCode}. Itumie mara moja tu.`;
+
+            document.getElementById('stepRequestOtp').classList.add('hidden');
+            document.getElementById('stepVerifyOtp').classList.remove('hidden');
+            
+            // Onyesha ujumbe na fungua njia ya kutuma OTP
+            document.getElementById('otpStatusMsg').innerHTML = `
+                OTP imetengenezwa kwa ajili ya <strong>${user.name}</strong>.<br>
+                <em>(Kwa majaribio kabla ya kuunga Firebase SMS Gateway, namba yako ya OTP ni: <strong>${otpCode}</strong>)</em><br><br>
+                <button class="btn-sm bg-sms" onclick="tumaSMS('${user.phone}', '${otpMsg}')">Tuma OTP kwa SMS</button>
+                <button class="btn-sm bg-whatsapp" onclick="tumaWhatsApp('${user.phone}', '${otpMsg}')">Tuma OTP kwa WhatsApp</button>
+            `;
+        }
+
+        function thibitishaOtpNaBadiliPass() {
+            const enteredOtp = document.getElementById('otpInput').value.trim();
+            const newPass = document.getElementById('newPass').value.trim();
+            const confirmPass = document.getElementById('confirmNewPass').value.trim();
+
+            if (!currentOtpData || currentOtpData.used) {
+                alert("OTP hii imeshatumika au haipo. Tafadhali omba mpya.");
+                return;
+            }
+
+            if (enteredOtp !== currentOtpData.code) {
+                alert("Namba ya OTP uliyoingiza si sahihi!");
+                return;
+            }
+
+            if (newPass.length < 4 || newPass !== confirmPass) {
+                alert("Hakikisha nenosiri jipya lina herufi/tarakimu zisizopungua 4 na linafanana kwenye visanduku vyote viwili.");
+                return;
+            }
+
+            // Badili nenosiri na ufunge OTP isitumike tena
+            mfumoUsers[currentOtpData.userIndex].pass = newPass;
+            currentOtpData.used = true;
+            hifadhiData();
+
+            alert("Hongera! Nenosiri lako limebadilishwa kikamilifu. Sasa ingia kwa kutumia nenosiri jipya.");
+            
+            // Safisha fomu
+            document.getElementById('otpInput').value = "";
+            document.getElementById('newPass').value = "";
+            document.getElementById('confirmNewPass').value = "";
+            document.getElementById('stepVerifyOtp').classList.add('hidden');
+            document.getElementById('stepRequestOtp').classList.remove('hidden');
+            onyeshaSehemu('loginView');
+        }
+    </script>
+</body>
+</html>
