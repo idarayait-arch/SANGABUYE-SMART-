@@ -358,19 +358,6 @@
             window.open(url, '_blank');
         }
 
-        function tumaSMS(phone, ujumbe) {
-            const cleanPhone = safishaNambaSimu(phone);
-            smsQueue.push({ phone: cleanPhone, msg: ujumbe, status: "Inasubiri Kutumwa na Simu ya IT" });
-            hifadhiData();
-            if(document.getElementById('itUsersTable')) onyeshaOrodhaYaIT();
-            
-            if (/Android|iPhone/i.test(navigator.userAgent)) {
-                window.location.href = `sms:+${cleanPhone}?body=${encodeURIComponent(ujumbe)}`;
-            } else {
-                alert("SMS imeingizwa kwenye foleni ya kutumwa kwenda +" + cleanPhone);
-            }
-        }
-
         function tumaEmail(email, ujumbe) {
             const subject = "Uthibitisho wa Akaunti - SANGABUYE SMART";
             const gmailUrl = `https://google.com{encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(ujumbe)}`;
