@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SANGABUYE SMART - Mfumo wa Shule</title>
+    <title>SANGABUYE SMART - Mfumo wa Shule (S1912)</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f2942; margin: 0; padding: 0; color: #333; }
         .auth-wrapper { max-width: 430px; margin: 45px auto; background: #ffffff; padding: 32px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
@@ -44,7 +44,7 @@
     <div id="loginView" class="auth-wrapper">
         <div class="school-header">
             <h1>SANGABUYE SMART</h1>
-            <p>Shule ya Sekondari Sangabuye</p>
+            <p>Shule ya Sekondari Sangabuye (S1912)</p>
             <p>S.L.P 11898, Ilemela - Mwanza</p>
             <p class="motto">"Elimu kwa Ukombozi"</p>
         </div>
@@ -67,7 +67,7 @@
         <button class="btn btn-secondary" onclick="onyeshaSehemu('registerView')">Mtumiaji Mpya? Jisajili Hapa</button>
     </div>
 
-    <!-- 2. UKURASA WA KUJISAJILI MWENYEWE -->
+    <!-- 2. UKURASA WA KUJISAJILI MWENYEWE (IDARA ZOTE 15) -->
     <div id="registerView" class="auth-wrapper hidden">
         <div class="school-header">
             <h1>USAJILI WA MTUMIAJI</h1>
@@ -88,16 +88,16 @@
             <option value="Mtaaluma">Mtaaluma (Academic Office)</option>
             <option value="Mkuu wa Shule">Mkuu wa Shule</option>
             <option value="Makamu Mkuu">Makamu wa Mkuu wa Shule</option>
-            <option value="Mhasibu">Mhasibu</option>
+            <option value="Mhasibu">Mhasibu (Fedha & Stoo)</option>
             <option value="Maabara">Mkuu wa Maabara</option>
-            <option value="Mkutubi">Mkutubi</option>
-            <option value="Hostel">Mlezi wa Kambi na Hostel</option>
-            <option value="Nidhamu">Nidhamu</option>
-            <option value="Mazingira">Mazingira</option>
-            <option value="Michezo">Michezo</option>
+            <option value="Mkutubi">Mkutubi (Library)</option>
+            <option value="Mlezi Kambi na Hostel">Mlezi wa Kambi ya Masomo na Hostel</option>
+            <option value="Nidhamu">Mwalimu wa Nidhamu</option>
+            <option value="Mazingira">Mwalimu wa Mazingira</option>
+            <option value="Michezo">Mwalimu wa Michezo</option>
             <option value="Mwalimu">Mwalimu (Staff)</option>
             <option value="Mwanafunzi">Mwanafunzi</option>
-            <option value="Mzazi">Mzazi</option>
+            <option value="Mzazi">Mzazi / Mlezi</option>
         </select>
 
         <label>Tengeneza Nenosiri:</label>
@@ -149,13 +149,16 @@
     <div id="itDashboardView" class="dashboard hidden">
         <div class="topbar">
             <div>
-                <strong>SANGABUYE SMART</strong> | Paneli ya Msimamizi wa Mfumo (IT)
+                <strong>SANGABUYE SMART (S1912)</strong> | Paneli ya Msimamizi wa Mfumo (IT)
             </div>
-            <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
+            <div>
+                <button class="btn-sm bg-green" onclick="window.location.href='taaluma.html'">Fungua Ofisi ya Mtaaluma</button>
+                <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
+            </div>
         </div>
 
         <div class="content">
-            <h2 style="color:#1a365d; margin-top:0;">Usimamizi na Uthibitisho wa Watumiaji</h2>
+            <h2 style="color:#1a365d; margin-top:0;">Usimamizi na Uthibitisho wa Watumiaji (Idara Zote 15)</h2>
             <p style="font-size:14px; color:#4a5568;">Thibitisha usajili wa watumiaji wapya na tuma taarifa moja kwa moja kupitia <strong>WhatsApp</strong>, <strong>Email</strong>, au <strong>SMS</strong>.</p>
 
             <table>
@@ -178,31 +181,71 @@
         </div>
     </div>
 
-    <!-- 5. DASHIBODI YA WATUMIAJI WENGINE -->
+    <!-- 5. DASHIBODI YA IDARA ZINGINE (ZINAZOSOMA WANAFUNZI KUTOKA KWA MTAALUMA) -->
     <div id="generalUserView" class="dashboard hidden">
         <div class="topbar">
             <div>
-                <strong>SANGABUYE SMART</strong> | <span id="welcomeUserBanner"></span>
+                <strong>SANGABUYE SMART (S1912)</strong> | <span id="welcomeUserBanner"></span>
             </div>
             <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
         </div>
         <div class="content">
-            <h2 id="userRoleHeading" style="color:#1a365d;">Karibu Kwenye Mfumo</h2>
-            <p>Akaunti yako imethibitishwa kikamilifu. Moduli ya idara yako itaonekana hapa.</p>
+            <h2 id="userRoleHeading" style="color:#1a365d; margin-top:0;">Ofisi ya Idara</h2>
+            <p id="roleDescription" style="color:#4a5568; font-size:14px;"></p>
+
+            <div class="alert-box">
+                <strong>Muunganisho na Ofisi ya Mtaaluma:</strong> Orodha iliyo hapa chini inasoma moja kwa moja wanafunzi waliosajiliwa na Mtaaluma (Kituo S1912). Moduli kamili ya idara yako itaunganishwa hapa hatua inayofuata.
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Namba (S1912)</th>
+                        <th>Jina Kamili la Mwanafunzi</th>
+                        <th>Jinsia</th>
+                        <th>Kidato</th>
+                        <th>Hali ya Usajili (Taaluma)</th>
+                    </tr>
+                </thead>
+                <tbody id="sharedStudentsTable"></tbody>
+            </table>
         </div>
     </div>
-
     <script>
-        let mfumoUsers = JSON.parse(localStorage.getItem('sangabuye_users')) || [
-            {
+        let mfumoUsers = JSON.parse(localStorage.getItem('sangabuye_users')) || [];
+        if (!mfumoUsers.find(u => u.email === "it@sangabuye.ac.tz")) {
+            mfumoUsers.push({
                 name: "Msimamizi wa IT",
-                phone: "255615000305",
+                phone: "255700000000",
                 email: "it@sangabuye.ac.tz",
                 role: "IT",
                 pass: "Sangabuye@2026",
                 status: "Approved"
-            }
+            });
+            localStorage.setItem('sangabuye_users', JSON.stringify(mfumoUsers));
+        }
+
+        const wanafunziKutokaTaaluma = JSON.parse(localStorage.getItem('sangabuye_students')) || [
+            { id: "S1912/0056/2026", jina: "JUMA RAMADHANI RAJABU", jinsia: "M", kidato: "Kidato cha 3", nidhamu: "Anasoma" },
+            { id: "S1912/0002/2026", jina: "AISHA SAIDI MBARUKU", jinsia: "F", kidato: "Kidato cha 3", nidhamu: "Anasoma" },
+            { id: "S1912/0014/2026", jina: "BARAKA JOHN MWAKIPESILE", jinsia: "M", kidato: "Kidato cha 3", nidhamu: "Amesitishwa" },
+            { id: "S1912/0031/2026", jina: "ESTHER EMMANUEL NDOSI", jinsia: "F", kidato: "Kidato cha 3", nidhamu: "Anasoma" }
         ];
+
+        const maelezoYaIdara = {
+            "Mkuu wa Shule": "Unasoma taarifa zote za shule (Taaluma, Fedha, Nidhamu, Stoo, na Idhini ya Maombi).",
+            "Makamu Mkuu": "Unasimamia utendaji wa kila siku, ratiba, na nidhamu ya wanafunzi na watumishi.",
+            "Mhasibu": "Hapa utapokea michango ya wanafunzi hawa, kusimamia stoo, bajeti ya taaluma, na ripoti za A4.",
+            "Maabara": "Hapa utarekodi vifaa vya maabara, kemikali, na fidia ya vifaa vilivyoharibiwa kwa ajili ya Clearance.",
+            "Mkutubi": "Hapa utasimamia uazimaji wa vitabu vya maktaba na kuidhinisha Clearance ya mwanafunzi.",
+            "Mlezi Kambi na Hostel": "Hapa utapanga vyumba, mahudhurio ya bweni/kambi, na kuidhinisha Clearance.",
+            "Nidhamu": "Hapa utarekodi mienendo ya wanafunzi na kusitisha masomo (taarifa inaenda moja kwa moja kwa Mtaaluma).",
+            "Mazingira": "Hapa utasimamia usafi, vifaa vya mazingira, na kuidhinisha Clearance ya mwanafunzi.",
+            "Michezo": "Hapa utasimamia vifaa vya michezo, timu za shule, na kuidhinisha Clearance.",
+            "Mwalimu": "Hapa utajaza alama za masomo uliyopangiwa na Mtaaluma na kuona ratiba yako.",
+            "Mwanafunzi": "Hapa utaona matokeo yako ya mitihani, hali ya michango, na Clearance yako.",
+            "Mzazi": "Hapa utaona ripoti za maendeleo ya mwanao, malipo ya ada/michango, na taarifa za nidhamu."
+        };
 
         let smsQueue = JSON.parse(localStorage.getItem('sangabuye_sms_queue')) || [];
         let currentOtpData = null;
@@ -237,6 +280,7 @@
             });
             document.getElementById(sehemuId).classList.remove('hidden');
         }
+
         function tumaMaombiUsajili() {
             const name = document.getElementById('regName').value.trim();
             const rawPhone = document.getElementById('regPhone').value.trim();
@@ -256,15 +300,7 @@
                 return;
             }
 
-            mfumoUsers.push({
-                name: name,
-                phone: phone,
-                email: email,
-                role: role,
-                pass: pass,
-                status: "Pending"
-            });
-
+            mfumoUsers.push({ name: name, phone: phone, email: email, role: role, pass: pass, status: "Pending" });
             hifadhiData();
             alert("Hongera " + name + "! Maombi yako yametumwa kwa IT kwa ajili ya uthibitisho.");
             
@@ -303,14 +339,25 @@
                 onyeshaSehemu('generalUserView');
                 document.getElementById('welcomeUserBanner').innerText = user.name + " (" + user.role + ")";
                 document.getElementById('userRoleHeading').innerText = "Ofisi ya " + user.role + " - SANGABUYE SMART";
+                document.getElementById('roleDescription').innerText = maelezoYaIdara[user.role] || "";
+                
+                const tbody = document.getElementById('sharedStudentsTable');
+                tbody.innerHTML = wanafunziKutokaTaaluma.map(w => `
+                    <tr>
+                        <td><strong>${w.id}</strong></td>
+                        <td>${w.jina}</td>
+                        <td>${w.jinsia}</td>
+                        <td>${w.kidato}</td>
+                        <td>${w.nidhamu}</td>
+                    </tr>
+                `).join("");
             }
-
+        }
 
         function tokaMfumo() {
             document.getElementById('loginPass').value = "";
             onyeshaSehemu('loginView');
         }
-
         function onyeshaOrodhaYaIT() {
             const tbody = document.getElementById('itUsersTable');
             tbody.innerHTML = "";
@@ -358,6 +405,19 @@
             const cleanPhone = safishaNambaSimu(phone);
             const url = `https://wa.me{cleanPhone}?text=${encodeURIComponent(ujumbe)}`;
             window.open(url, '_blank');
+        }
+
+        function tumaSMS(phone, ujumbe) {
+            const cleanPhone = safishaNambaSimu(phone);
+            smsQueue.push({ phone: cleanPhone, msg: ujumbe, status: "Inasubiri Kutumwa na Simu ya IT" });
+            hifadhiData();
+            if(document.getElementById('itUsersTable')) onyeshaOrodhaYaIT();
+            
+            if (/Android|iPhone/i.test(navigator.userAgent)) {
+                window.location.href = `sms:+${cleanPhone}?body=${encodeURIComponent(ujumbe)}`;
+            } else {
+                alert("SMS imeingizwa kwenye foleni ya kutumwa kwenda +" + cleanPhone);
+            }
         }
 
         function tumaEmail(email, ujumbe) {
