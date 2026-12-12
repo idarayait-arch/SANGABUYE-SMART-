@@ -297,12 +297,14 @@
             if (user.role === "IT") {
                 onyeshaSehemu('itDashboardView');
                 onyeshaOrodhaYaIT();
+            } else if (user.role === "Mtaaluma") {
+                window.location.href = "taaluma.html";
             } else {
                 onyeshaSehemu('generalUserView');
                 document.getElementById('welcomeUserBanner').innerText = user.name + " (" + user.role + ")";
                 document.getElementById('userRoleHeading').innerText = "Ofisi ya " + user.role + " - SANGABUYE SMART";
             }
-        }
+
 
         function tokaMfumo() {
             document.getElementById('loginPass').value = "";
