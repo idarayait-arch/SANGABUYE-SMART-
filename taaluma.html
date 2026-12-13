@@ -615,17 +615,35 @@
         </div>
     </div>
     <script>
-        let wanafunzi = JSON.parse(localStorage.getItem('sangabuye_students')) || [];
-        let walimu = JSON.parse(localStorage.getItem('sangabuye_teachers')) || [];
-        let mitihani = JSON.parse(localStorage.getItem('sangabuye_exams')) || [];
-        let bajetiItems = JSON.parse(localStorage.getItem('sangabuye_budget')) || [];
-        let maombiFedha = JSON.parse(localStorage.getItem('sangabuye_requisitions')) || [];
-        let subjectLocks = JSON.parse(localStorage.getItem('sangabuye_subject_locks')) || {};
-        let invigilators = JSON.parse(localStorage.getItem('sangabuye_invigilators')) || [];
-        let wahitimu = JSON.parse(localStorage.getItem('sangabuye_alumni')) || [];
-        let examScores = JSON.parse(localStorage.getItem('sangabuye_exam_scores')) || {};
+        function pataList(key) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(key) || '[]');
+                return Array.isArray(raw) ? raw : [];
+            } catch (e) { return []; }
+        }
+        function pataObj(key) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(key) || '{}');
+                return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+            } catch (e) { return {}; }
+        }
+        function $id(id) { return document.getElementById(id); }
+        function wekaTxt(id, val) { const el = $id(id); if (el) el.innerText = val; }
+        function wekaHtml(id, val) { const el = $id(id); if (el) el.innerHTML = val; }
+        function somaVal(id, fallback) { const el = $id(id); return el ? el.value : (fallback || ""); }
+
+        let wanafunzi = pataList('sangabuye_students');
+        let walimu = pataList('sangabuye_teachers');
+        let mitihani = pataList('sangabuye_exams');
+        let bajetiItems = pataList('sangabuye_budget');
+        let maombiFedha = pataList('sangabuye_requisitions');
+        let subjectLocks = pataObj('sangabuye_subject_locks');
+        let invigilators = pataList('sangabuye_invigilators');
+        let wahitimu = pataList('sangabuye_alumni');
+        let examScores = pataObj('sangabuye_exam_scores');
         let activeMergedScores = null;
         let activeMergedTitle = "";
+        let currentResMode = 'STANDARD';
 
         const majinaKamiliMasomo = {
             CIV: "Civics", HIST: "History", GEO: "Geography", KISW: "Kiswahili",
@@ -642,14 +660,14 @@
         };
         const masomoYoteTanzania = Object.keys(majinaKamiliMasomo);
         function jinaKamiliSomo(code) { return majinaKamiliMasomo[code] || code; }
+
         function pangaWanafunziKiotomatiki() {
             wanafunzi.sort((a, b) => {
                 if (a.jinsia === "F" && b.jinsia !== "F") return -1;
                 if (a.jinsia !== "F" && b.jinsia === "F") return 1;
-                return a.jina.localeCompare(b.jina);
+                return String(a.jina || "").localeCompare(String(b.jina || ""));
             });
         }
-
         function hifadhiZote() {
             pangaWanafunziKiotomatiki();
             localStorage.setItem('sangabuye_students', JSON.stringify(wanafunzi));
@@ -662,42 +680,52 @@
             localStorage.setItem('sangabuye_alumni', JSON.stringify(wahitimu));
             localStorage.setItem('sangabuye_exam_scores', JSON.stringify(examScores));
         }
-        function pataMtumiajiAliyeingia() {
-            const direct = JSON.parse(localStorage.getItem('sangabuye_active_user') || 'null');
-            if (direct && direct.role) return direct;
-            const role = localStorage.getItem('sangabuye_active_role') || "Mtaaluma";
-            const users = JSON.parse(localStorage.getItem('sangabuye_users')) || [];
-            return users.find(u => u.role === role && u.status === "Approved") || { name: role, role: role, phone: "", email: "" };
-        }
-        function pataCheoChaAliyeingia() {
-            return pataMtumiajiAliyeingia().role;
-        }
         function pakiaWasifuAliyeingia() {
-            const activeUser = pataMtumiajiAliyeingia();
-            document.getElementById('topUserName').innerText = activeUser.name;
-            document.getElementById('topUserRole').innerText = activeUser.role + " (S1912)";
-            document.getElementById('profFullName').innerText = activeUser.name;
-            document.getElementById('profRoleName').innerText = activeUser.role;
-            document.getElementById('profContactInfo').innerText = activeUser.email ? `+${activeUser.phone} | ${activeUser.email}` : "-";
-            const picKey = 'sangabuye_profile_pic_' + (activeUser.email || activeUser.role);
-            const savedPic = localStorage.getItem(picKey);
-            if (savedPic) {
-                document.getElementById('topUserPic').src = savedPic;
-                document.getElementById('profPicLarge').src = savedPic;
+            const saved = JSON.parse(localStorage.getItem('sangabuye_active_user') || 'null');
+            if (!saved) return;
+            wekaTxt('topUserName', saved.name || "");
+            wekaTxt('topUserRole', saved.role ? saved.role + " (S1912)" : "");
+            wekaTxt('profFullName', saved.name || "");
+            wekaTxt('profRoleName', saved.role || "");
+            wekaTxt('profContactInfo', (saved.phone ? "+" + saved.phone : "") + (saved.email ? " | " + saved.email : ""));
+            const pic = saved.email ? localStorage.getItem('sangabuye_profile_pic_' + saved.email) : null;
+            if (pic) {
+                if ($id('topUserPic')) $id('topUserPic').src = pic;
+                if ($id('profPicLarge')) $id('profPicLarge').src = pic;
             }
         }
-        function tokaKwaUsalama() {
-            localStorage.removeItem('sangabuye_active_user');
-            localStorage.removeItem('sangabuye_active_role');
-            window.location.href = 'index.html';
+        function toggleSidebar() { const sb = $id('sidebar'); if (sb) sb.classList.toggle('collapsed'); }
+        function toggleSub(id) { const el = $id(id); if (el) el.classList.toggle('open'); }
+        function funguaSehemu(secId) {
+            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+            const target = $id(secId);
+            if (target) target.classList.add('active');
+            sasishaMajedwali();
         }
+        function chapishaSehemu(elementId) {
+            document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
+            const target = $id(elementId);
+            if (!target) return;
+            target.classList.add('print-target');
+            window.print();
+        }
+        function pataGrade(al) {
+            const n = Number(al);
+            if (n >= 75) return "A";
+            if (n >= 65) return "B";
+            if (n >= 45) return "C";
+            if (n >= 30) return "D";
+            return "F";
+        }
+        function pataPoint(gr) { return { A: 1, B: 2, C: 3, D: 4, F: 5 }[gr] || 5; }
+        function maelezoDaraja(gr) { return { A: "BORA SANA", B: "VIZURI SANA", C: "VIZURI", D: "INARIDHISHA", F: "HAFIFU" }[gr] || "-"; }
         function jazaMasomoKilaMahali() {
             const opts = masomoYoteTanzania.map(s => `<option value="${s}">${jinaKamiliSomo(s)}</option>`).join("");
             ['tSubject', 'ttSubject'].forEach(id => {
-                const el = document.getElementById(id);
+                const el = $id(id);
                 if (el && el.options.length === 0) el.innerHTML = opts;
             });
-            const box = document.getElementById('subjectsChecklist');
+            const box = $id('subjectsChecklist');
             if (box && box.innerHTML.trim() === "") {
                 box.innerHTML = masomoYoteTanzania.map(s => `
                     <label style="font-weight:normal; font-size:12px;">
@@ -707,150 +735,140 @@
             }
         }
         function tikiMasomoYote(state) { document.querySelectorAll('.sub-chk').forEach(cb => cb.checked = state); }
-        function pakuaTemplateWanafunzi() {
-            const csv = "CNO,JINA_KAMILI,JINSIA_F_AU_M,KIDATO,MKONDO,MAKAZI,JINA_LA_MZAZI,SIMU_YA_MZAZI\n";
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        function clearanceTupu() {
+            return { taaluma: "Bado", maabara: "Bado", mkutubi: "Bado", hostel: "Bado", nidhamu: "Bado", michezo: "Bado", mazingira: "Bado", mhasibu: "Bado", makamuMaelezo: "", mkuuMaelezo: "", muhuriMkuu: false };
+        }
+        function pakuaCsv(jinaFaili, maudhui) {
+            const blob = new Blob([maudhui], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
-            link.download = "Template_Usajili_Wanafunzi_S1912.csv";
+            link.download = jinaFaili;
             link.click();
+        }
+        function pakuaTemplateWanafunzi() {
+            pakuaCsv("Template_Usajili_Wanafunzi_S1912.csv", "CNO,JINA_KAMILI,JINSIA_F_AU_M,KIDATO,MKONDO,MAKAZI,JINA_LA_MZAZI,SIMU_YA_MZAZI\n");
         }
         function pandishaWanafunziBulk(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
-                const lines = e.target.result.split("\n").map(l => l.trim()).filter(l => l);
+            reader.onload = e => {
+                const lines = e.target.result.split("\n").map(l => l.trim()).filter(Boolean);
                 let count = 0;
                 for (let i = 1; i < lines.length; i++) {
-                    const cols = lines[i].split(",");
-                    if (cols.length >= 4 && cols[1]) {
-                        const id = cols[0].trim().toUpperCase() || `S1912/${String(wanafunzi.length + 1).padStart(4, '0')}`;
+                    const c = lines[i].split(",");
+                    if (c.length >= 4 && c[1]) {
+                        const id = (c[0] || "").trim().toUpperCase() || `S1912/${String(wanafunzi.length + 1).padStart(4, '0')}`;
                         if (!wanafunzi.find(w => w.id === id)) {
                             wanafunzi.push({
-                                id, jina: cols[1].trim().toUpperCase(),
-                                jinsia: (cols[2] || "F").trim().toUpperCase().startsWith("M") ? "M" : "F",
-                                kidato: cols[3].trim() || "Kidato cha 1",
-                                mkondo: (cols[4] || "A").trim().toUpperCase(),
-                                makazi: (cols[5] || "Kutwa").trim(),
-                                mzazi: (cols[6] || "").trim(), simuMzazi: (cols[7] || "").trim(),
+                                id, jina: c[1].trim().toUpperCase(),
+                                jinsia: (c[2] || "F").trim().toUpperCase().startsWith("M") ? "M" : "F",
+                                kidato: c[3].trim() || "Kidato cha 1",
+                                mkondo: (c[4] || "A").trim().toUpperCase(),
+                                makazi: (c[5] || "Kutwa").trim(),
+                                mzazi: (c[6] || "").trim(), simuMzazi: (c[7] || "").trim(),
                                 nidhamu: "Anasoma", selectedForExam: false, caScore: 0, alama: {},
-                                clearance: { taaluma: "Bado", maabara: "Bado", mkutubi: "Bado", hostel: "Bado", nidhamu: "Bado", michezo: "Bado", mazingira: "Bado", mhasibu: "Bado", makamuMaelezo: "", mkuuMaelezo: "", muhuriMkuu: false }
+                                clearance: clearanceTupu()
                             });
                             count++;
                         }
                     }
                 }
                 hifadhiZote();
-                alert(`Wanafunzi ${count} wamepakiwa na kupangwa (Wasichana A–Z kisha Wavulana A–Z)!`);
+                alert(`Wanafunzi ${count} wamepakiwa na kupangwa.`);
                 funguaSehemu('secOrodhaWanafunzi');
             };
             reader.readAsText(file);
         }
         function sajiliMwanafunziTaaluma() {
-            let id = document.getElementById('stdExamNo').value.trim().toUpperCase();
+            let id = somaVal('stdExamNo').trim().toUpperCase();
             if (!id) id = `S1912/${String(wanafunzi.length + 1).padStart(4, '0')}`;
-            const jina = document.getElementById('stdFullName').value.trim().toUpperCase();
-            const jinsia = document.getElementById('stdGender').value;
-            const kidato = document.getElementById('stdClass').value;
-            const mkondo = document.getElementById('stdStream').value.trim().toUpperCase() || "A";
-            const makazi = document.getElementById('stdResidence').value;
-            const mzazi = document.getElementById('stdParentName').value.trim();
-            const simuMzazi = document.getElementById('stdParentPhone').value.trim();
-            if (!jina) return alert("Tafadhali jaza jina kamili la mwanafunzi.");
-            if (wanafunzi.find(w => w.id === id)) return alert("Namba hii imeshatumika!");
+            const jina = somaVal('stdFullName').trim().toUpperCase();
+            if (!jina) return alert("Jaza jina kamili la mwanafunzi.");
+            if (wanafunzi.find(w => w.id === id)) return alert("Namba hii imeshatumika.");
             wanafunzi.push({
-                id, jina, jinsia, kidato, mkondo, makazi, mzazi, simuMzazi,
+                id, jina,
+                jinsia: somaVal('stdGender', 'F'),
+                kidato: somaVal('stdClass', 'Kidato cha 1'),
+                mkondo: somaVal('stdStream').trim().toUpperCase() || "A",
+                makazi: somaVal('stdResidence', 'Kutwa'),
+                mzazi: somaVal('stdParentName').trim(),
+                simuMzazi: somaVal('stdParentPhone').trim(),
                 nidhamu: "Anasoma", selectedForExam: false, caScore: 0, alama: {},
-                clearance: { taaluma: "Bado", maabara: "Bado", mkutubi: "Bado", hostel: "Bado", nidhamu: "Bado", michezo: "Bado", mazingira: "Bado", mhasibu: "Bado", makamuMaelezo: "", mkuuMaelezo: "", muhuriMkuu: false }
+                clearance: clearanceTupu()
             });
             hifadhiZote();
-            document.getElementById('stdExamNo').value = "";
-            document.getElementById('stdFullName').value = "";
-            alert(`Mwanafunzi ${jina} amesajiliwa!`);
+            if ($id('stdExamNo')) $id('stdExamNo').value = "";
+            if ($id('stdFullName')) $id('stdFullName').value = "";
             funguaSehemu('secOrodhaWanafunzi');
         }
         function pakuaTemplateWalimu() {
-            const csv = "JINA_LA_MWALIMU,SOMO,KIDATO,MWALIMU_WA_DARASA_NDIYO_AU_HAPANA\n";
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.download = "Template_Walimu_Masomo_S1912.csv";
-            link.click();
+            pakuaCsv("Template_Walimu_Masomo_S1912.csv", "JINA_LA_MWALIMU,SOMO,KIDATO,MWALIMU_WA_DARASA_NDIYO_AU_HAPANA\n");
         }
         function pandishaWalimuBulk(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
-                const lines = e.target.result.split("\n").map(l => l.trim()).filter(l => l);
+            reader.onload = e => {
+                const lines = e.target.result.split("\n").map(l => l.trim()).filter(Boolean);
                 let count = 0;
                 for (let i = 1; i < lines.length; i++) {
-                    const cols = lines[i].split(",");
-                    if (cols.length >= 3 && cols[0]) {
-                        walimu.push({ jina: cols[0].trim(), somo: cols[1].trim().toUpperCase(), darasa: cols[2].trim(), classTeacher: (cols[3] || "Hapana").trim() });
+                    const c = lines[i].split(",");
+                    if (c.length >= 3 && c[0]) {
+                        walimu.push({ jina: c[0].trim(), somo: c[1].trim().toUpperCase(), darasa: c[2].trim(), classTeacher: (c[3] || "Hapana").trim() });
                         count++;
                     }
                 }
                 hifadhiZote();
-                alert(`Walimu ${count} wamesajiliwa na kupangiwa masomo!`);
+                alert(`Walimu ${count} wamesajiliwa.`);
                 sasishaMajedwali();
             };
             reader.readAsText(file);
         }
         function sajiliMwalimu() {
-            const jina = document.getElementById('tName').value.trim();
-            const somo = document.getElementById('tSubject').value;
-            const darasa = document.getElementById('tClass').value;
-            const classTeacher = document.getElementById('tIsClassTeacher').value;
+            const jina = somaVal('tName').trim();
             if (!jina) return alert("Weka jina la mwalimu.");
-            walimu.push({ jina, somo, darasa, classTeacher });
+            walimu.push({ jina, somo: somaVal('tSubject'), darasa: somaVal('tClass'), classTeacher: somaVal('tIsClassTeacher', 'Hapana') });
             hifadhiZote();
-            document.getElementById('tName').value = "";
+            if ($id('tName')) $id('tName').value = "";
             sasishaMajedwali();
         }
         function sajiliMtihani() {
-            const jina = document.getElementById('examTitle').value.trim().toUpperCase();
-            const kidato = document.getElementById('examClass').value;
-            const hali = document.getElementById('examWindow').value;
+            const jina = somaVal('examTitle').trim().toUpperCase();
             if (!jina) return alert("Chagua au andika jina la mtihani.");
-            mitihani.push({ jina, kidato, hali });
+            mitihani.push({ jina, kidato: somaVal('examClass', 'Kidato cha 1'), hali: somaVal('examWindow', 'Wazi') });
             hifadhiZote();
-            document.getElementById('examTitle').value = "";
+            if ($id('examTitle')) $id('examTitle').value = "";
             sasishaMajedwali();
         }
         function pakuaTemplateMasomo() {
-            const cls = document.getElementById('tplClassSelect').value;
-            const examName = document.getElementById('tplExamSelect').value;
+            const cls = somaVal('tplClassSelect', 'Kidato cha 1');
+            const examName = somaVal('tplExamSelect') || (mitihani[0] ? mitihani[0].jina : "");
             if (!examName) return alert("Sajili na uchague mtihani kwanza.");
             const list = wanafunzi.filter(w => w.kidato === cls && w.nidhamu === "Anasoma");
-            if (list.length === 0) return alert(`Hakuna wanafunzi waliosajiliwa katika ${cls}.`);
+            if (list.length === 0) return alert(`Hakuna wanafunzi katika ${cls}.`);
             const checked = Array.from(document.querySelectorAll('.sub-chk:checked')).map(cb => cb.value);
             if (checked.length === 0) return alert("Weka tiki angalau kwenye somo moja.");
             let csv = `MTIHANI,"${examName}",KITUO,S1912,DARASA,"${cls}"\n`;
             csv += "CNO,JINA_KAMILI,JINSIA,KIDATO," + checked.join(",") + "\n";
             list.forEach(w => {
                 const saved = (examScores[examName] && examScores[examName][w.id]) || {};
-                const rowMarks = checked.map(s => (saved[s] !== undefined ? saved[s] : "")).join(",");
-                csv += `${w.id},"${w.jina}",${w.jinsia},${w.kidato},${rowMarks}\n`;
+                const marks = checked.map(s => (saved[s] !== undefined ? saved[s] : "")).join(",");
+                csv += `${w.id},"${w.jina}",${w.jinsia},${w.kidato},${marks}\n`;
             });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.download = `${examName.replace(/\s+/g, '_')}_${cls.replace(/\s+/g, '_')}_S1912.csv`;
-            link.click();
+            pakuaCsv(`${examName.replace(/\s+/g, '_')}_${cls.replace(/\s+/g, '_')}_S1912.csv`, csv);
         }
         function pandishaAlamaKwaMpigo(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
-                const lines = e.target.result.split("\n").map(l => l.trim()).filter(l => l);
-                const hasTitle = lines[0].startsWith("MTIHANI,");
-                const examName = hasTitle ? lines[0].split(",")[1].replace(/"/g, "").trim() : (document.getElementById('tplExamSelect').value || "");
-                const headerIdx = hasTitle ? 1 : 0;
-                const headers = lines[headerIdx].split(",");
-                for (let i = headerIdx + 1; i < lines.length; i++) {
+            reader.onload = e => {
+                const lines = e.target.result.split("\n").map(l => l.trim()).filter(Boolean);
+                const hasTitle = lines[0] && lines[0].startsWith("MTIHANI,");
+                const examName = hasTitle ? lines[0].split(",")[1].replace(/"/g, "").trim() : somaVal('tplExamSelect');
+                const hIdx = hasTitle ? 1 : 0;
+                const headers = (lines[hIdx] || "").split(",");
+                for (let i = hIdx + 1; i < lines.length; i++) {
                     const cols = lines[i].split(",");
                     const std = wanafunzi.find(w => w.id === cols[0]);
                     if (std && std.nidhamu === "Anasoma") {
@@ -869,7 +887,7 @@
                     }
                 }
                 hifadhiZote();
-                alert(`Alama za "${examName || 'Mtihani'}" zimepandishwa kikamilifu!`);
+                alert(`Alama za "${examName || 'Mtihani'}" zimepandishwa.`);
                 funguaSehemu('secJazaAlama');
             };
             reader.readAsText(file);
@@ -880,12 +898,12 @@
             sasishaMajedwali();
         }
         function hifadhiAlamaZote() {
-            const cls = document.getElementById('filterMarksClass').value;
-            const activeExam = document.getElementById('activeExamMarksSelect').value;
+            const cls = somaVal('filterMarksClass');
+            const activeExam = somaVal('activeExamMarksSelect');
             wanafunzi.forEach((w, idx) => {
                 if (w.kidato === cls && w.nidhamu === "Anasoma") {
                     masomoYoteTanzania.forEach(s => {
-                        const inp = document.getElementById(`m_${idx}_${s}`);
+                        const inp = $id(`m_${idx}_${s}`);
                         if (inp && !subjectLocks[s]) {
                             if (inp.value === "") delete w.alama[s];
                             else w.alama[s] = parseInt(inp.value, 10);
@@ -898,7 +916,7 @@
                 }
             });
             hifadhiZote();
-            alert("Alama zimehifadhiwa kikamilifu!");
+            alert("Alama zimehifadhiwa.");
             sasishaMajedwali();
         }
         function zalishaNaSambazaMatokeo() {
@@ -906,7 +924,7 @@
             funguaSehemu('secBroadSheet');
         }
         function pakuaIsalCsv() {
-            const cls = document.getElementById('isalClassSelect').value;
+            const cls = somaVal('isalClassSelect');
             const watahiniwa = wanafunzi.filter(w => w.kidato === cls && w.selectedForExam && w.nidhamu === "Anasoma");
             if (watahiniwa.length === 0) return alert(`Chagua watahiniwa wa ${cls} kwanza.`);
             let csv = "CNO,JINA_KAMILI,JINSIA,KIDATO,MASOMO,CA_AVERAGE\n";
@@ -914,62 +932,49 @@
                 const subList = Object.keys(w.alama).filter(s => Number(w.alama[s]) > 0).map(s => jinaKamiliSomo(s)).join(" | ");
                 csv += `${w.id},"${w.jina}",${w.jinsia},${w.kidato},"${subList}",${w.caScore || 0}\n`;
             });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.download = `ISAL_${cls.replace(/\s+/g, '_')}_S1912.csv`;
-            link.click();
+            pakuaCsv(`ISAL_${cls.replace(/\s+/g, '_')}_S1912.csv`, csv);
         }
         function andaaVyumbaVyaMtihani() {
-            const cls = document.getElementById('roomClassSelect').value;
+            const cls = somaVal('roomClassSelect');
             const list = wanafunzi.filter(w => w.kidato === cls && w.nidhamu === "Anasoma");
-            const out = document.getElementById('examRoomsOutput');
             if (list.length === 0) {
-                out.innerHTML = `<p style="color:#c53030; font-weight:bold;">Hakuna wanafunzi waliosajiliwa katika ${cls}.</p>`;
+                wekaHtml('examRoomsOutput', `<p style="color:#c53030;">Hakuna wanafunzi katika ${cls}.</p>`);
                 return;
             }
             const capacity = 40;
             let html = "";
             for (let r = 0; r < Math.ceil(list.length / capacity); r++) {
-                const roomStudents = list.slice(r * capacity, (r + 1) * capacity);
-                const rows = roomStudents.map((w, idx) => `
-                    <tr><td><strong>Kiti Na. ${idx + 1}</strong></td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>____________________</td></tr>
-                `).join("");
-                html += `
-                    <div class="room-card" style="border:2px solid #0f2942; padding:16px; margin-bottom:18px; background:#fff;">
-                        <div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:6px;">
-                            <strong>SHULE YA SEKONDARI SANGABUYE (KITUO: S1912)</strong><br>
-                            <h3 style="margin:4px 0; color:#0f2942;">MPANGILIO WA VITI - CHUMBA NA. ${r + 1} (${cls.toUpperCase()})</h3>
-                            <div style="font-size:12px;">Watahiniwa: <strong>${roomStudents[0].id}</strong> - <strong>${roomStudents[roomStudents.length - 1].id}</strong> | Jumla: <strong>${roomStudents.length} / 40</strong></div>
-                        </div>
-                        <table><thead><tr><th>Kiti</th><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Saini</th></tr></thead><tbody>${rows}</tbody></table>
-                    </div>`;
+                const rs = list.slice(r * capacity, (r + 1) * capacity);
+                const rows = rs.map((w, idx) => `<tr><td><strong>Kiti Na. ${idx + 1}</strong></td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>____________</td></tr>`).join("");
+                html += `<div class="room-card" style="border:2px solid #0f2942; padding:14px; margin-bottom:14px; background:#fff;">
+                    <div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:5px;">
+                        <strong>SHULE YA SEKONDARI SANGABUYE (S1912)</strong><br>
+                        <strong>CHUMBA NA. ${r + 1} — ${cls.toUpperCase()} (${rs.length} / 40)</strong>
+                    </div>
+                    <table><thead><tr><th>Kiti</th><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Saini</th></tr></thead><tbody>${rows}</tbody></table>
+                </div>`;
             }
-            out.innerHTML = html;
+            wekaHtml('examRoomsOutput', html);
         }
         function ongezaRatibaNaUsimamizi() {
-            const date = document.getElementById('ttDate').value;
-            const time = document.getElementById('ttTime').value.trim();
-            const subject = jinaKamiliSomo(document.getElementById('ttSubject').value);
-            const room = document.getElementById('invRoom').value.trim();
-            const teacher = document.getElementById('invTeacher').value.trim();
-            if (!date || !time || !room || !teacher) return alert("Jaza tarehe, muda, chumba, na msimamizi.");
+            const date = somaVal('ttDate');
+            const time = somaVal('ttTime').trim();
+            const subject = jinaKamiliSomo(somaVal('ttSubject'));
+            const room = somaVal('invRoom').trim();
+            const teacher = somaVal('invTeacher').trim();
+            if (!room || !teacher) return alert("Jaza chumba na mwalimu msimamizi.");
             invigilators.push({ date, time, subject, room, teacher });
             hifadhiZote();
             sasishaMajedwali();
         }
+        function hifadhiMsimamiziChumba() { ongezaRatibaNaUsimamizi(); }
         function tumaRatibaKwaWote() {
-            if (invigilators.length === 0) return alert("Panga ratiba kwanza kabla ya kuituma.");
-            const broadcasts = JSON.parse(localStorage.getItem('sangabuye_broadcasts') || '[]');
+            if (invigilators.length === 0) return alert("Panga ratiba kwanza.");
+            const broadcasts = pataList('sangabuye_broadcasts');
             const sender = JSON.parse(localStorage.getItem('sangabuye_active_user') || '{}');
-            broadcasts.push({
-                aina: "RATIBA_MTIHANI_NA_USIMAMIZI",
-                tarehe: new Date().toLocaleDateString('sw-TZ'),
-                imetumwaNa: sender.name || "",
-                ratiba: invigilators
-            });
+            broadcasts.push({ aina: "RATIBA_MTIHANI_NA_USIMAMIZI", tarehe: new Date().toLocaleDateString('sw-TZ'), imetumwaNa: sender.name || "", ratiba: invigilators });
             localStorage.setItem('sangabuye_broadcasts', JSON.stringify(broadcasts));
-            alert("Ratiba ya mtihani na usimamizi imetumwa kwa watumiaji wote wa mfumo.");
+            alert("Ratiba imetumwa kwa watumiaji wote wa mfumo.");
         }
         function kokotoaMwanafunzi(alamaObj) {
             const done = Object.keys(alamaObj || {}).filter(s => alamaObj[s] !== "" && alamaObj[s] !== undefined && Number(alamaObj[s]) > 0);
@@ -1010,7 +1015,7 @@
                 const g = perSub[name];
                 return `<tr><td style="text-align:left;"><strong>${name}</strong></td><td>${g.A}</td><td>${g.B}</td><td>${g.C}</td><td>${g.D}</td><td>${g.F}</td><td><strong>${g.jumla}</strong></td></tr>`;
             }).join("") || `<tr><td colspan="7">Hakuna masomo yaliyofanywa bado.</td></tr>`;
-            return `<table style="margin-top:12px; text-align:center;">
+            return `<table style="margin-top:10px; text-align:center;">
                 <tr><th colspan="5" style="text-align:center; background:#1e4e79; color:#fff;">MUHTASARI WA MADARAJA YA UFAULU (DIVISION)</th></tr>
                 <tr><td><strong>Division I:</strong> ${divs.I}</td><td><strong>Division II:</strong> ${divs.II}</td><td><strong>Division III:</strong> ${divs.III}</td><td><strong>Division IV:</strong> ${divs.IV}</td><td><strong>Division 0:</strong> ${divs["0"]}</td></tr>
             </table>
@@ -1019,50 +1024,42 @@
                 <tbody>${subRows}</tbody>
             </table>`;
         }
-        let currentResMode = 'STANDARD';
         function onyeshaMatokeoRasmi(mode) {
             if (mode) currentResMode = mode;
-            const cls = document.getElementById('resClassFilter').value;
-            const box = document.getElementById('resultsDisplayBox');
-            if (!cls) {
-                box.innerHTML = `<p style="text-align:center; padding:20px; color:#555;">Tafadhali chagua <strong>Darasa / Kidato</strong> hapo juu.</p>`;
-                return;
-            }
+            const cls = somaVal('resClassFilter');
+            if (!cls) return;
             const list = wanafunzi.filter(w => w.kidato === cls && w.nidhamu === "Anasoma");
             if (list.length === 0) {
-                box.innerHTML = `<p style="text-align:center; padding:16px; color:#c53030;">Hakuna wanafunzi wa ${cls}.</p>`;
+                wekaHtml('resultsDisplayBox', `<p style="text-align:center;">Hakuna wanafunzi wa ${cls}.</p>`);
                 return;
             }
-            const idMode = document.getElementById('resIdentityMode').value;
-            const examTitle = (document.getElementById('resExamTitleInput').value.trim() || (mitihani[0] ? mitihani[0].jina : "MATOKEO YA MTIHANI")).toUpperCase();
+            const idMode = somaVal('resIdentityMode', 'NAME');
+            const examTitle = (somaVal('resExamTitleInput').trim() || (mitihani[0] ? mitihani[0].jina : "MATOKEO YA MTIHANI")).toUpperCase();
             const idHeader = idMode === "NAME" ? "JINA KAMILI LA MWANAFUNZI" : "NAMBA (CNO)";
             const rows = list.map((w, i) => {
                 const k = kokotoaMwanafunzi(w.alama);
                 const label = idMode === "NAME" ? w.jina : w.id;
                 if (currentResMode === 'STANDARD') {
                     const det = k.items.map(it => `${it.somo} - '${it.grade}'`).join(" &nbsp; | &nbsp; ") || "-";
-                    return `<tr><td><strong>${label}</strong></td><td>${w.jinsia}</td><td style="text-align:center;"><strong>${k.aggt}</strong></td><td style="text-align:center;"><strong>${k.div}</strong></td><td>${det}</td></tr>`;
+                    return `<tr><td><strong>${label}</strong></td><td>${w.jinsia}</td><td>${k.aggt}</td><td><strong>${k.div}</strong></td><td>${det}</td></tr>`;
                 }
                 const det = k.items.map(it => `${it.somo}: ${it.alama}% (${it.grade})`).join(", ") || "-";
-                return `<tr><td>${i + 1}</td><td><strong>${label}</strong></td><td>${w.jinsia}</td><td>${det}</td><td><strong>${k.avg}%</strong></td><td><strong>${k.aggt}</strong></td><td><strong>Division ${k.div}</strong></td></tr>`;
+                return `<tr><td>${i + 1}</td><td><strong>${label}</strong></td><td>${w.jinsia}</td><td>${det}</td><td>${k.avg}%</td><td>${k.aggt}</td><td><strong>Division ${k.div}</strong></td></tr>`;
             }).join("");
             const thead = currentResMode === 'STANDARD'
                 ? `<tr><th>${idHeader}</th><th>JINSIA</th><th>POINTS</th><th>DIV</th><th>MASOMO ALIYOFANYA</th></tr>`
                 : `<tr><th>Na.</th><th>${idHeader}</th><th>Jinsia</th><th>Masomo Aliyofanya</th><th>Wastani</th><th>Points</th><th>Division</th></tr>`;
-            box.innerHTML = `<div style="text-align:center; border-bottom:3px solid #1e6b38; padding-bottom:6px;">
-                    <div style="font-weight:bold; font-size:12px;">JAMHURI YA MUUNGANO WA TANZANIA — OFISI YA WAZIRI MKUU - TAMISEMI</div>
-                    <h2 style="margin:3px 0; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE (S1912)</h2>
-                    <div style="font-size:11px;">S.L.P 11898, Ilemela - Mwanza | Kaulimbiu: "Elimu kwa Ukombozi"</div>
-                    <div style="background:#1e6b38; color:#fff; padding:4px; margin-top:5px; font-weight:bold;">${examTitle} — ${cls.toUpperCase()}</div>
-                </div>
-                <table><thead>${thead}</thead><tbody>${rows}</tbody></table>` + jengaMuhtasariMatokeo(list);
+            wekaHtml('resultsDisplayBox', `<div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:5px;">
+                <h2 style="margin:2px 0; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE (S1912)</h2>
+                <div style="background:#1e6b38; color:#fff; padding:4px; font-weight:bold;">${examTitle} — ${cls.toUpperCase()}</div>
+            </div><table><thead>${thead}</thead><tbody>${rows}</tbody></table>` + jengaMuhtasariMatokeo(list));
         }
         function zalishaMatokeoMseto() {
-            const cls = document.getElementById('mergeClass').value;
-            const e1 = document.getElementById('mergeExam1').value;
-            const e2 = document.getElementById('mergeExam2').value;
+            const cls = somaVal('mergeClass');
+            const e1 = somaVal('mergeExam1');
+            const e2 = somaVal('mergeExam2');
             if (!e1 || !e2 || e1 === e2) return alert("Chagua mitihani miwili tofauti.");
-            activeMergedTitle = (document.getElementById('mergeCustomTitle').value.trim() || `${e1} + ${e2}`).toUpperCase();
+            activeMergedTitle = (somaVal('mergeCustomTitle').trim() || `${e1} + ${e2}`).toUpperCase();
             activeMergedScores = {};
             const list = wanafunzi.filter(w => w.kidato === cls && w.nidhamu === "Anasoma").map(w => {
                 const m1 = (examScores[e1] && examScores[e1][w.id]) || {};
@@ -1077,15 +1074,14 @@
                 activeMergedScores[w.id] = avgMap;
                 return { ...w, alama: avgMap };
             });
-            const idMode = document.getElementById('resIdentityMode').value;
+            const idMode = somaVal('resIdentityMode', 'NAME');
             const rows = list.map((w, i) => {
                 const k = kokotoaMwanafunzi(w.alama);
                 const det = k.items.map(it => `${it.somo}: ${it.alama}% (${it.grade})`).join(", ") || "-";
                 return `<tr><td>${i + 1}</td><td><strong>${idMode === "NAME" ? w.jina : w.id}</strong></td><td>${det}</td><td>${k.avg}%</td><td>${k.aggt}</td><td><strong>Division ${k.div}</strong></td></tr>`;
             }).join("");
-            document.getElementById('mergedResultsBox').innerHTML = `
-                <div style="background:#1e6b38; color:#fff; padding:5px; text-align:center; font-weight:bold;">${activeMergedTitle} — ${cls.toUpperCase()}</div>
-                <table><thead><tr><th>Na.</th><th>${idMode === "NAME" ? "Jina Kamili" : "Namba (CNO)"}</th><th>Masomo Aliyofanya</th><th>Wastani</th><th>Points</th><th>Division</th></tr></thead><tbody>${rows}</tbody></table>` + jengaMuhtasariMatokeo(list);
+            wekaHtml('mergedResultsBox', `<div style="background:#1e6b38; color:#fff; padding:4px; text-align:center; font-weight:bold;">${activeMergedTitle} — ${cls.toUpperCase()}</div>
+                <table><thead><tr><th>Na.</th><th>${idMode === "NAME" ? "Jina Kamili" : "CNO"}</th><th>Masomo Aliyofanya</th><th>Wastani</th><th>Points</th><th>Division</th></tr></thead><tbody>${rows}</tbody></table>` + jengaMuhtasariMatokeo(list));
         }
         function funguaRipotiKutokaMseto() {
             if (!activeMergedScores) return alert("Unganisha mitihani miwili kwanza.");
@@ -1101,34 +1097,30 @@
             wanafunzi = waliobaki;
             hifadhiZote();
             sasishaMajedwali();
-            alert("Madarasa yamepandishwa na wahitimu wamehifadhiwa!");
+            alert("Madarasa yamepandishwa.");
         }
         function chujaWanafunziRipoti() {
-            const cls = document.getElementById('repClassSelect').value;
-            const query = document.getElementById('repSearchInput').value.trim().toUpperCase();
-            const resDiv = document.getElementById('repSearchResults');
+            const cls = somaVal('repClassSelect');
+            const query = somaVal('repSearchInput').trim().toUpperCase();
+            const resDiv = $id('repSearchResults');
+            if (!resDiv) return;
+            resDiv.style.display = "block";
             if (!cls) {
-                resDiv.style.display = "block";
-                resDiv.innerHTML = `<div class="search-item" style="color:#c53030;">Chagua Darasa / Kidato kwanza!</div>`;
+                resDiv.innerHTML = `<div class="search-item" style="color:#c53030;">Chagua Darasa kwanza.</div>`;
                 return;
             }
             const matches = wanafunzi.map((w, idx) => ({ w, idx }))
                 .filter(o => o.w.kidato === cls && (o.w.jina.includes(query) || o.w.id.includes(query)));
-            resDiv.style.display = "block";
-            if (matches.length === 0) {
-                resDiv.innerHTML = `<div class="search-item" style="color:#777;">Hakuna mwanafunzi anayelingana na "${query}" katika ${cls}.</div>`;
-                return;
-            }
-            resDiv.innerHTML = matches.map(({ w, idx }) => `<div class="search-item" onclick="chaguaMwanafunziRipoti(${idx})"><strong>${w.id}</strong> — ${w.jina} (${w.jinsia})</div>`).join("");
+            resDiv.innerHTML = matches.map(({ w, idx }) => `<div class="search-item" onclick="chaguaMwanafunziRipoti(${idx})"><strong>${w.id}</strong> — ${w.jina} (${w.jinsia})</div>`).join("") || `<div class="search-item">Hakuna matokeo.</div>`;
         }
         function chaguaMwanafunziRipoti(idx) {
-            document.getElementById('repSearchResults').style.display = "none";
-            document.getElementById('repSearchInput').value = `${wanafunzi[idx].id} - ${wanafunzi[idx].jina}`;
+            if ($id('repSearchResults')) $id('repSearchResults').style.display = "none";
+            if ($id('repSearchInput') && wanafunzi[idx]) $id('repSearchInput').value = `${wanafunzi[idx].id} - ${wanafunzi[idx].jina}`;
             tengenezaRipotiYaMzazi(idx);
         }
         function tengenezaRipotiYaMzazi(idx) {
-            const box = document.getElementById('parentReportBox');
-            if (idx === undefined || !wanafunzi[idx]) return;
+            const box = $id('parentReportBox');
+            if (!box || idx === undefined || !wanafunzi[idx]) return;
             const w = wanafunzi[idx];
             const src = (activeMergedScores && activeMergedScores[w.id]) ? activeMergedScores[w.id] : w.alama;
             const k = kokotoaMwanafunzi(src);
@@ -1136,140 +1128,46 @@
                 .map(p => ({ id: p.id, avg: Number(kokotoaMwanafunzi((activeMergedScores && activeMergedScores[p.id]) || p.alama).avg) }))
                 .sort((a, b) => b.avg - a.avg);
             const rank = Math.max(1, peers.findIndex(p => p.id === w.id) + 1);
-            const sortedItems = [...k.items].sort((a, b) => b.alama - a.alama);
-            const bora = sortedItems.slice(0, 3).map(x => `${x.somo} (${x.alama}%)`).join(", ") || "-";
-            const zaida = sortedItems.slice(-2).map(x => `${x.somo} (${x.alama}%)`).join(", ") || "-";
-            const titleText = activeMergedTitle || document.getElementById('resExamTitleInput').value.trim() || "RIPOTI YA MAENDELEO YA MWANAFUNZI KITAALUMA";
+            const titleText = (activeMergedTitle || somaVal('resExamTitleInput').trim() || "RIPOTI YA MAENDELEO YA MWANAFUNZI KITAALUMA").toUpperCase();
             const leo = new Date().toLocaleDateString('sw-TZ');
-            const rowsHtml = k.items.map(it => {
-                const subPeers = wanafunzi.filter(p => p.kidato === w.kidato && p.nidhamu === "Anasoma")
-                    .map(p => Number(((activeMergedScores && activeMergedScores[p.id]) || p.alama)[it.code] || 0))
-                    .filter(v => v > 0).sort((a, b) => b - a);
-                const subRank = Math.max(1, subPeers.indexOf(it.alama) + 1);
-                const maoni = it.alama >= 75 ? "Kazi nzuri sana, endelea hivi" : it.alama >= 65 ? "Ufaulu mzuri sana" : it.alama >= 45 ? "Ongeza juhudi zaidi" : "Unahitaji msaada wa karibu";
-                return `<tr><td><strong>${it.somo}</strong></td><td style="text-align:center;"><strong>${it.alama}</strong></td><td style="text-align:center;"><strong>${it.grade}</strong></td><td style="text-align:center;">${subRank} / ${subPeers.length || 1}</td><td>${maoni}</td></tr>`;
-            }).join("");
+            const rowsHtml = k.items.map(it => `<tr><td><strong>${it.somo}</strong></td><td style="text-align:center;">${it.alama}</td><td style="text-align:center;"><strong>${it.grade}</strong></td><td>${maelezoDaraja(it.grade)}</td></tr>`).join("");
             box.className = "a4-report-sheet";
-            box.innerHTML = `
-                <div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:4px;">
-                    <div style="font-weight:bold; font-size:10px;">JAMHURI YA MUUNGANO WA TANZANIA — OFISI YA WAZIRI MKUU - TAMISEMI</div>
-                    <div style="font-weight:bold; font-size:14px; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE</div>
-                    <div style="font-size:8.5px;">S.L.P 11898, Ilemela - Mwanza | Kituo: S1912 | Kaulimbiu: "Elimu kwa Ukombozi"</div>
-                    <div style="background:#1e6b38; color:#fff; padding:2.5px; margin-top:3px; font-weight:bold; font-size:9.5px;">${titleText.toUpperCase()} | TAREHE: ${leo}</div>
-                </div>
-                <table>
-                    <tr><td><strong>Jina Kamili:</strong> ${w.jina}</td><td><strong>Namba ya Usajili:</strong> ${w.id}</td></tr>
-                    <tr><td><strong>Kidato / Mkondo:</strong> ${w.kidato} - ${w.mkondo}</td><td><strong>Points / Division:</strong> ${k.aggt} / Division ${k.div}</td></tr>
-                </table>
-                <div class="a4-kpi-grid">
-                    <div class="a4-kpi-box"><small>WASTANI</small><strong>${k.avg}% (${k.mainGrade})</strong></div>
-                    <div class="a4-kpi-box"><small>DARAJA</small><strong>${k.mainGrade} (${maelezoDaraja(k.mainGrade)})</strong></div>
-                    <div class="a4-kpi-box"><small>DARAJA LA UFAULU</small><strong>${maelezoDaraja(k.mainGrade)}</strong></div>
-                    <div class="a4-kpi-box"><small>NAFASI</small><strong>${rank} / ${peers.length || 1}</strong></div>
-                </div>
-                <table><thead><tr><th>Somo</th><th style="text-align:center;">Alama (100%)</th><th style="text-align:center;">Daraja</th><th style="text-align:center;">Nafasi Somoni</th><th>Maoni ya Mwalimu</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center;">Hakuna somo lililofanywa bado.</td></tr>'}</tbody></table>
-                <div class="a4-two-col">
-                    <div class="a4-subbox"><strong>UCHAMBUZI WA HARAKA KWA MZAZI</strong><br><strong>Masomo Aliyofanya Vizuri:</strong> ${bora}<br><strong>Masomo Yanayohitaji Nguvu ya Ziada:</strong> ${zaida}</div>
-                    <div class="a4-subbox"><strong>TATHMINI YA TABIA NA NIDHAMU</strong><br>Nidhamu na Utii: <strong>A</strong> | Utunzaji Mazingira: <strong>A</strong><br>Ushirikiano: <strong>B</strong> | A=Bora Sana, B=Nzuri, C=Inaridhisha</div>
-                </div>
-                <div class="a4-two-col">
-                    <div class="a4-subbox"><strong>Maoni ya Mwalimu wa Darasa:</strong><br>Aendelee kuongeza bidii katika masomo yake.<br>Saini: ________________ Tarehe: ${leo}</div>
-                    <div class="a4-subbox"><strong>Maoni ya Mkuu wa Shule:</strong><br>Mzazi ashirikiane na shule kufuatilia maendeleo.<br>Saini &amp; Muhuri: ________________</div>
-                </div>
-                <div style="border-top:1.5px dashed #666; margin-top:5px; padding-top:4px; font-size:8.5px;">
-                    <strong>KIPANDE CHA KUREJESHA SHULENI (PARENT'S RETURN SLIP)</strong><br>
-                    Mimi mzazi/mlezi wa <strong>${w.jina}</strong> (${w.kidato} - ${w.mkondo}), nimepokea na kusoma ripoti hii.<br>
-                    Maoni ya Mzazi: ______________________________________________________<br>
-                    Jina la Mzazi: _____________________ Saini: _______________ Simu: ${w.simuMzazi || '______________'}
-                </div>`;
+            box.innerHTML = `<div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:4px;">
+                <div style="font-weight:bold; font-size:10px;">JAMHURI YA MUUNGANO WA TANZANIA — TAMISEMI</div>
+                <div style="font-weight:bold; font-size:14px; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE (S1912)</div>
+                <div style="background:#1e6b38; color:#fff; padding:2.5px; margin-top:3px; font-weight:bold;">${titleText} | ${leo}</div>
+            </div>
+            <table><tr><td><strong>Jina Kamili:</strong> ${w.jina}</td><td><strong>CNO:</strong> ${w.id}</td></tr><tr><td><strong>Kidato:</strong> ${w.kidato} (${w.mkondo})</td><td><strong>Nafasi:</strong> ${rank} / ${peers.length || 1}</td></tr></table>
+            <div class="a4-kpi-grid">
+                <div class="a4-kpi-box"><small>WASTANI</small><strong>${k.avg}% (${k.mainGrade})</strong></div>
+                <div class="a4-kpi-box"><small>POINTS</small><strong>${k.aggt}</strong></div>
+                <div class="a4-kpi-box"><small>DIVISION</small><strong>Division ${k.div}</strong></div>
+                <div class="a4-kpi-box"><small>MASOMO</small><strong>${k.items.length}</strong></div>
+            </div>
+            <table><thead><tr><th>Somo</th><th>Alama (100%)</th><th>Daraja</th><th>Ufaulu</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;">Hakuna somo lililofanywa bado.</td></tr>'}</tbody></table>
+            <div style="border-top:1.5px dashed #666; margin-top:5px; padding-top:4px; font-size:8.5px;">
+                <strong>KIPANDE CHA KUREJESHA SHULENI:</strong> Mimi mzazi/mlezi wa <strong>${w.jina}</strong>, nimepokea ripoti hii. Saini: _____________ Simu: ${w.simuMzazi || '_____________'}
+            </div>`;
         }
-        function zalishaRipotiKuu() {
-            const type = document.getElementById('selectSystemReport').value;
-            const area = document.getElementById('dynamicReportArea');
-            if (type === "1") {
-                area.innerHTML = `<h4>Orodha ya Wanafunzi (Wasichana A-Z kisha Wavulana A-Z - Jumla: ${wanafunzi.length})</h4>` +
-                    `<table><thead><tr><th>Na.</th><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Kidato</th><th>Makazi</th></tr></thead><tbody>` +
-                    wanafunzi.map((w, i) => `<tr><td>${i + 1}</td><td>${w.id}</td><td>${w.jina}</td><td>${w.jinsia}</td><td>${w.kidato}</td><td>${w.makazi}</td></tr>`).join("") + `</tbody></table>`;
-            } else if (type === "3") {
-                const susp = wanafunzi.filter(w => w.nidhamu !== "Anasoma");
-                area.innerHTML = `<h4>Wanafunzi Waliositishwa Masomo na Ofisi ya Nidhamu (${susp.length})</h4>` +
-                    `<table><thead><tr><th>CNO</th><th>Jina Kamili</th><th>Kidato</th><th>Hali</th></tr></thead><tbody>` +
-                    (susp.map(w => `<tr><td>${w.id}</td><td>${w.jina}</td><td>${w.kidato}</td><td>${w.nidhamu}</td></tr>`).join("") || `<tr><td colspan="4">Hakuna mwanafunzi aliyesitishwa.</td></tr>`) + `</tbody></table>`;
-            } else if (type === "4") {
-                area.innerHTML = `<h4>Orodha ya Walimu &amp; Mgawanyo wa Masomo (${walimu.length})</h4>` +
-                    `<table><thead><tr><th>Jina la Mwalimu</th><th>Somo</th><th>Darasa</th><th>Mwalimu wa Darasa</th></tr></thead><tbody>` +
-                    walimu.map(m => `<tr><td>${m.jina}</td><td>${jinaKamiliSomo(m.somo)}</td><td>${m.darasa}</td><td>${m.classTeacher}</td></tr>`).join("") + `</tbody></table>`;
-            } else {
-                area.innerHTML = `<p>Ripoti namba <strong>${type}</strong> imejengwa kutoka kwenye rekodi ${wanafunzi.length} za wanafunzi wa S1912.</p>`;
-            }
-        }
-        function anaRuhusaClearance(kitengoKey) {
+        function anaRuhusaClearance(key) {
             const role = localStorage.getItem('sangabuye_active_role') || "";
             if (role === "Mkuu wa Shule") return true;
-            const ramani = {
-                taaluma: "Mtaaluma", maabara: "Maabara", mkutubi: "Mkutubi",
-                hostel: "Mlezi Kambi na Hostel", nidhamu: "Nidhamu", michezo: "Michezo",
-                mazingira: "Mazingira", mhasibu: "Mhasibu", makamu: "Makamu Mkuu", mkuu: "Mkuu wa Shule"
-            };
-            return ramani[kitengoKey] === role;
+            const map = { taaluma: "Mtaaluma", maabara: "Maabara", mkutubi: "Mkutubi", hostel: "Mlezi Kambi na Hostel", nidhamu: "Nidhamu", michezo: "Michezo", mazingira: "Mazingira", mhasibu: "Mhasibu", makamu: "Makamu Mkuu", mkuu: "Mkuu wa Shule" };
+            return map[key] === role;
         }
         function onyeshaFomuClearance() {
-            const idx = document.getElementById('selectClearanceStd').value;
-            const box = document.getElementById('clearancePrintBox');
-            if (wanafunzi.length === 0 || idx === "") {
-                box.innerHTML = `<p style="text-align:center; color:#666;">Sajili wanafunzi kwanza ili kuona Fomu ya Clearance.</p>`;
-                return;
-            }
+            const idx = somaVal('selectClearanceStd');
+            if (wanafunzi.length === 0 || idx === "" || !wanafunzi[idx]) return;
             const w = wanafunzi[idx];
-            const cl = w.clearance;
+            const cl = w.clearance || clearanceTupu();
             const vitengo = [
-                { key: "taaluma", title: "1. Ofisi ya Mtaaluma (Vitabu & Mitihani)" },
-                { key: "maabara", title: "2. Mkuu wa Maabara (Vifaa & Kemikali)" },
-                { key: "mkutubi", title: "3. Mkutubi (Vitabu vya Maktaba)" },
-                { key: "hostel", title: "4. Mlezi wa Hostel / Kambi ya Masomo" },
-                { key: "nidhamu", title: "5. Mwalimu wa Nidhamu" },
-                { key: "michezo", title: "6. Mwalimu wa Michezo" },
-                { key: "mazingira", title: "7. Mwalimu wa Mazingira" },
-                { key: "mhasibu", title: "8. Ofisi ya Mhasibu (Ada & Michango)" }
+                { key: "taaluma", title: "1. Ofisi ya Mtaaluma" }, { key: "maabara", title: "2. Mkuu wa Maabara" },
+                { key: "mkutubi", title: "3. Mkutubi" }, { key: "hostel", title: "4. Mlezi wa Hostel / Kambi" },
+                { key: "nidhamu", title: "5. Mwalimu wa Nidhamu" }, { key: "michezo", title: "6. Mwalimu wa Michezo" },
+                { key: "mazingira", title: "7. Mwalimu wa Mazingira" }, { key: "mhasibu", title: "8. Ofisi ya Mhasibu" }
             ];
-            const rows = vitengo.map(v => {
-                const dis = anaRuhusaClearance(v.key) ? "" : "disabled";
-                return `<tr>
-                    <td><strong>${v.title}</strong></td>
-                    <td><span class="${cl[v.key] === 'Safi' ? 'badge-open' : 'badge-lock'}">${cl[v.key]}</span></td>
-                    <td class="no-print"><button class="btn btn-green" ${dis} style="padding:4px 8px; font-size:11px;" onclick="sainiClearance(${idx}, '${v.key}')">Thibitisha / Saini</button></td>
-                    <td>${cl[v.key] === 'Safi' ? 'Imethibitishwa Kidijitali' : 'Inasubiri Saini'}</td>
-                </tr>`;
-            }).join("");
-            const disMakamu = anaRuhusaClearance('makamu') ? "" : "disabled";
-            const disMkuu = anaRuhusaClearance('mkuu') ? "" : "disabled";
-            box.innerHTML = `
-                <div style="text-align:center; border-bottom:2px solid #0f2942; padding-bottom:10px;">
-                    <div style="font-weight:bold; font-size:13px;">JAMHURI YA MUUNGANO WA TANZANIA - TAMISEMI</div>
-                    <h2 style="margin:4px 0; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE (S1912)</h2>
-                    <div style="font-size:11px;">S.L.P 11898, Ilemela - Mwanza | "Elimu kwa Ukombozi"</div>
-                    <div style="background:#0f2942; color:white; padding:5px; margin-top:8px; font-weight:bold;">FOMU RASMI YA CLEARANCE YA MWANAFUNZI</div>
-                </div>
-                <table style="margin-top:10px;">
-                    <tr><td><strong>Jina la Mwanafunzi:</strong> ${w.jina}</td><td><strong>Namba (CNO):</strong> ${w.id}</td></tr>
-                    <tr><td><strong>Kidato:</strong> ${w.kidato} (${w.mkondo})</td><td><strong>Makazi:</strong> ${w.makazi}</td></tr>
-                </table>
-                <table><thead><tr><th>Kitengo / Idara</th><th>Hali</th><th class="no-print">Saini ya Kitengo</th><th>Uthibitisho</th></tr></thead><tbody>${rows}</tbody></table>
-                <div style="margin-top:15px; border:1px solid #cbd5e0; padding:12px; border-radius:6px;">
-                    <strong>9. MAELEZO YA MAKAMU MKUU WA SHULE KWENDA KWA MKUU WA SHULE:</strong>
-                    <textarea id="txtMakamuCl" rows="2" ${disMakamu} style="margin-top:5px;">${cl.makamuMaelezo || ''}</textarea>
-                    <button class="btn no-print" ${disMakamu} style="margin-top:6px; padding:5px 10px; font-size:12px;" onclick="hifadhiMaelezoClearance(${idx}, 'makamu')">Hifadhi Maelezo ya Makamu</button>
-                </div>
-                <div style="margin-top:12px; border:1px solid #cbd5e0; padding:12px; border-radius:6px;">
-                    <strong>10. MAELEZO YA MWISHO &amp; MUHURI WA MKUU WA SHULE:</strong>
-                    <textarea id="txtMkuuCl" rows="2" ${disMkuu} style="margin-top:5px;">${cl.mkuuMaelezo || ''}</textarea>
-                    <div class="no-print" style="margin-top:6px;">
-                        <button class="btn btn-green" ${disMkuu} style="padding:5px 10px; font-size:12px;" onclick="hifadhiMaelezoClearance(${idx}, 'mkuu')">Hifadhi &amp; Gonga Muhuri wa Mkuu wa Shule</button>
-                    </div>
-                    <div style="margin-top:10px; text-align:right;">
-                        ${cl.muhuriMkuu ? `<div class="official-stamp">SHULE YA SEKONDARI SANGABUYE<br>S.L.P 11898, ILEMELA - MWANZA<br>MKUU WA SHULE (APPROVED)</div>` : '<small style="color:#777;">[Muhuri wa Mkuu wa Shule utaonekana hapa ukigongwa]</small>'}
-                    </div>
-                </div>`;
+            const rows = vitengo.map(v => `<tr><td><strong>${v.title}</strong></td><td>${cl[v.key]}</td><td class="no-print"><button class="btn btn-green" ${anaRuhusaClearance(v.key) ? "" : "disabled"} onclick="sainiClearance(${idx}, '${v.key}')">Saini</button></td></tr>`).join("");
+            wekaHtml('clearancePrintBox', `<h3>FOMU YA CLEARANCE — ${w.jina} (${w.id})</h3><table><thead><tr><th>Kitengo</th><th>Hali</th><th class="no-print">Hatua</th></tr></thead><tbody>${rows}</tbody></table>`);
         }
         function sainiClearance(idx, key) {
             if (!anaRuhusaClearance(key)) return alert("Huna ruhusa ya kusaini kitengo hiki.");
@@ -1277,42 +1175,25 @@
             hifadhiZote();
             onyeshaFomuClearance();
         }
-        function hifadhiMaelezoClearance(idx, who) {
-            if (!anaRuhusaClearance(who)) return alert("Huna ruhusa ya kuhariri sehemu hii.");
-            if (who === 'makamu') {
-                wanafunzi[idx].clearance.makamuMaelezo = document.getElementById('txtMakamuCl').value;
-                alert("Maelezo ya Makamu Mkuu wa Shule yamehifadhiwa!");
-            } else {
-                wanafunzi[idx].clearance.mkuuMaelezo = document.getElementById('txtMkuuCl').value;
-                wanafunzi[idx].clearance.muhuriMkuu = true;
-                alert("Maelezo ya Mkuu wa Shule yamehifadhiwa na Muhuri Rasmi umegongwa!");
-            }
-            hifadhiZote();
-            onyeshaFomuClearance();
-        }
         function ongezaKifunguBajeti() {
-            const item = document.getElementById('bItem').value.trim();
-            const qty = parseInt(document.getElementById('bQty').value, 10) || 0;
-            const price = parseInt(document.getElementById('bPrice').value, 10) || 0;
+            const item = somaVal('bItem').trim();
+            const qty = parseInt(somaVal('bQty'), 10) || 0;
+            const price = parseInt(somaVal('bPrice'), 10) || 0;
             if (!item || qty <= 0) return;
             bajetiItems.push({ item, qty, price, total: qty * price });
             hifadhiZote();
-            document.getElementById('bItem').value = "";
+            if ($id('bItem')) $id('bItem').value = "";
             sasishaMajedwali();
         }
-        function hifadhiNaTumaBajeti() {
-            hifadhiZote();
-            alert("Bajeti ya Ofisi ya Taaluma imetumwa rasmi kwa Mhasibu na Mkuu wa Shule!");
-        }
+        function hifadhiNaTumaBajeti() { hifadhiZote(); alert("Bajeti imetumwa."); }
         function tumaOmbiLaFedha() {
-            const sababu = document.getElementById('reqPurpose').value.trim();
-            const kiasi = parseInt(document.getElementById('reqAmount').value, 10) || 0;
+            const sababu = somaVal('reqPurpose').trim();
+            const kiasi = parseInt(somaVal('reqAmount'), 10) || 0;
             if (!sababu || kiasi <= 0) return;
             maombiFedha.push({ tarehe: new Date().toLocaleDateString('sw-TZ'), sababu, kiasi, mhasibu: "Inasubiri Uhakiki", mkuu: "Inasubiri Idhini" });
             hifadhiZote();
-            document.getElementById('reqPurpose').value = "";
+            if ($id('reqPurpose')) $id('reqPurpose').value = "";
             sasishaMajedwali();
-            alert("Ombi limewasilishwa kwa Mhasibu na Mkuu wa Shule!");
         }
         function badiliPichaProfile(event) {
             const file = event.target.files[0];
@@ -1321,99 +1202,71 @@
             const reader = new FileReader();
             reader.onload = e => {
                 if (saved.email) localStorage.setItem('sangabuye_profile_pic_' + saved.email, e.target.result);
-                document.getElementById('topUserPic').src = e.target.result;
-                document.getElementById('profPicLarge').src = e.target.result;
+                if ($id('topUserPic')) $id('topUserPic').src = e.target.result;
+                if ($id('profPicLarge')) $id('profPicLarge').src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+        function zalishaRipotiKuu() {
+            const type = somaVal('selectSystemReport', '1');
+            if (type === "1") {
+                wekaHtml('dynamicReportArea', `<table><thead><tr><th>Na.</th><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Kidato</th></tr></thead><tbody>` +
+                    wanafunzi.map((w, i) => `<tr><td>${i + 1}</td><td>${w.id}</td><td>${w.jina}</td><td>${w.jinsia}</td><td>${w.kidato}</td></tr>`).join("") + `</tbody></table>`);
+            } else {
+                wekaHtml('dynamicReportArea', `<p>Jumla ya rekodi za wanafunzi: <strong>${wanafunzi.length}</strong>.</p>`);
+            }
         }
         function sasishaMajedwali() {
             pangaWanafunziKiotomatiki();
             jazaMasomoKilaMahali();
-            document.getElementById('statTotalStds').innerText = wanafunzi.length;
-            document.getElementById('statTotalTeachers').innerText = walimu.length;
-            document.getElementById('statSuspended').innerText = wanafunzi.filter(w => w.nidhamu !== "Anasoma").length;
-            document.getElementById('statExams').innerText = mitihani.length;
-            const fCounts = [1, 2, 3, 4, 5, 6].map(n => wanafunzi.filter(w => w.kidato === `Kidato cha ${n}`).length);
-            fCounts.forEach((c, i) => document.getElementById(`cntF${i + 1}`).innerText = c);
-            document.getElementById('donutTotalText').innerText = wanafunzi.length;
-            const somoBar = ["CIV", "HIST", "GEO", "KISW", "ENG", "PHY", "CHEM", "BIO", "MATH"];
-            const barBox = document.getElementById('realBarChart');
-            if (wanafunzi.length > 0) {
-                barBox.innerHTML = somoBar.map(s => {
-                    let sum = 0, cnt = 0;
-                    wanafunzi.forEach(w => { if (w.alama[s] !== undefined && Number(w.alama[s]) > 0) { sum += Number(w.alama[s]); cnt++; } });
-                    const avg = cnt > 0 ? Math.round(sum / cnt) : 0;
-                    return `<div class="bar-group"><div class="bar" style="height:${avg}%;" title="${jinaKamiliSomo(s)}: ${avg}%"></div><span class="bar-label">${s}</span></div>`;
-                }).join("");
-            }
-            const filterCls = document.getElementById('filterListClass').value;
-            const displayList = filterCls === "ALL" ? wanafunzi : wanafunzi.filter(w => w.kidato === filterCls);
-            const tbW = document.getElementById('tblWanafunziBody');
-            if (tbW) {
-                tbW.innerHTML = displayList.map((w, i) => {
-                    const realIdx = wanafunzi.indexOf(w);
-                    return `<tr><td>${i + 1}</td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>${w.kidato} (${w.mkondo})</td><td>${w.makazi}</td><td><span class="${w.nidhamu === 'Anasoma' ? 'badge-open' : 'badge-lock'}">${w.nidhamu}</span></td><td><button class="btn" style="padding:4px 8px; font-size:11px;" onclick="wanafunzi[${realIdx}].nidhamu=wanafunzi[${realIdx}].nidhamu==='Anasoma'?'Amesitishwa':'Anasoma'; hifadhiZote(); sasishaMajedwali();">Badili Hali</button></td></tr>`;
-                }).join("") || `<tr><td colspan="8" style="text-align:center;">Hakuna mwanafunzi aliyesajiliwa bado.</td></tr>`;
-            }
-            const tbM = document.getElementById('tblWalimuBody');
-            if (tbM) tbM.innerHTML = walimu.map(m => `<tr><td>${m.jina}</td><td>${jinaKamiliSomo(m.somo)}</td><td>${m.darasa}</td><td>${m.classTeacher}</td></tr>`).join("");
-            const tbEx = document.getElementById('tblMitihaniBody');
-            if (tbEx) tbEx.innerHTML = mitihani.map((ex, i) => `<tr><td>${ex.jina}</td><td>${ex.kidato}</td><td><span class="${ex.hali === 'Wazi' ? 'badge-open' : 'badge-lock'}">${ex.hali}</span></td><td><button class="btn" style="padding:4px 8px; font-size:11px;" onclick="mitihani[${i}].hali=mitihani[${i}].hali==='Wazi'?'Limefungwa':'Wazi'; hifadhiZote(); sasishaMajedwali();">Funga / Fungua</button></td></tr>`).join("");
-            const tbAlum = document.getElementById('tblAlumniBody');
-            if (tbAlum) tbAlum.innerHTML = wahitimu.map(a => `<tr><td>${a.id}</td><td>${a.jina}</td><td>${a.jinsia}</td><td>${a.kidato}</td></tr>`).join("");
-            const tbInv = document.getElementById('tblInvBody');
-            if (tbInv) tbInv.innerHTML = invigilators.map(x => `<tr><td>${x.date || '-'}</td><td>${x.time || '-'}</td><td><strong>${x.subject || '-'}</strong></td><td>${x.room}</td><td>${x.teacher}</td><td>____________</td></tr>`).join("");
-            const clsMarks = document.getElementById('filterMarksClass').value;
-            document.getElementById('tblJazaAlamaHead').innerHTML = `<tr><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Hali</th>` +
-                masomoYoteTanzania.map(s => `<th>${jinaKamiliSomo(s)}<br><button type="button" style="font-size:10px; padding:2px 4px;" onclick="badiliKufuliSomo('${s}')">${subjectLocks[s] ? 'Fungua' : 'Funga'}</button></th>`).join("") + `</tr>`;
-            const tbAl = document.getElementById('tblJazaAlamaBody');
-            if (tbAl) {
-                const filtered = wanafunzi.map((w, idx) => ({ w, idx })).filter(o => o.w.kidato === clsMarks);
-                tbAl.innerHTML = filtered.map(({ w, idx }) => {
-                    const cols = masomoYoteTanzania.map(s => {
-                        const dis = (w.nidhamu !== "Anasoma" || subjectLocks[s]) ? "disabled" : "";
-                        const val = w.alama[s] !== undefined ? w.alama[s] : "";
-                        return `<td><input type="number" id="m_${idx}_${s}" value="${val}" ${dis} style="width:48px; padding:3px;"></td>`;
-                    }).join("");
-                    return `<tr><td>${w.id}</td><td>${w.jina}</td><td>${w.jinsia}</td><td>${w.nidhamu}</td>${cols}</tr>`;
-                }).join("") || `<tr><td colspan="35" style="text-align:center;">Hakuna wanafunzi katika ${clsMarks}.</td></tr>`;
-            }
-            const clsIsal = document.getElementById('isalClassSelect').value;
-            const tbIsal = document.getElementById('tblCaIsalBody');
-            if (tbIsal) {
-                const isalList = wanafunzi.map((w, idx) => ({ w, idx })).filter(o => o.w.kidato === clsIsal);
-                tbIsal.innerHTML = isalList.map(({ w, idx }, n) => {
-                    const subNames = Object.keys(w.alama).filter(s => Number(w.alama[s]) > 0).map(s => jinaKamiliSomo(s)).join(", ") || "-";
-                    return `<tr>
-                        <td class="no-print"><input type="checkbox" ${w.selectedForExam ? 'checked' : ''} ${w.nidhamu !== 'Anasoma' ? 'disabled' : ''} onchange="wanafunzi[${idx}].selectedForExam=this.checked; hifadhiZote(); sasishaMajedwali();" style="width:auto;"></td>
-                        <td>${n + 1}</td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>${subNames}</td>
-                        <td><input type="number" value="${w.caScore || 0}" onchange="wanafunzi[${idx}].caScore=this.value; hifadhiZote();" style="width:60px; padding:3px;"></td>
-                        <td>____________</td>
-                    </tr>`;
-                }).join("") || `<tr><td colspan="8" style="text-align:center;">Hakuna wanafunzi katika ${clsIsal}.</td></tr>`;
-            }
+            wekaTxt('statTotalStds', wanafunzi.length);
+            wekaTxt('statTotalTeachers', walimu.length);
+            wekaTxt('statSuspended', wanafunzi.filter(w => w.nidhamu !== "Anasoma").length);
+            wekaTxt('statExams', mitihani.length);
+            [1, 2, 3, 4, 5, 6].forEach(n => wekaTxt(`cntF${n}`, wanafunzi.filter(w => w.kidato === `Kidato cha ${n}`).length));
+            wekaTxt('donutTotalText', wanafunzi.length);
+
+            const filterCls = somaVal('filterListClass', 'ALL');
+            const list = filterCls === "ALL" ? wanafunzi : wanafunzi.filter(w => w.kidato === filterCls);
+            wekaHtml('tblWanafunziBody', list.map((w, i) => {
+                const ri = wanafunzi.indexOf(w);
+                return `<tr><td>${i + 1}</td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>${w.kidato} (${w.mkondo})</td><td>${w.makazi}</td><td>${w.nidhamu}</td><td><button class="btn" onclick="wanafunzi[${ri}].nidhamu=wanafunzi[${ri}].nidhamu==='Anasoma'?'Amesitishwa':'Anasoma'; hifadhiZote(); sasishaMajedwali();">Badili</button></td></tr>`;
+            }).join("") || `<tr><td colspan="8" style="text-align:center;">Hakuna mwanafunzi aliyesajiliwa bado.</td></tr>`);
+
+            wekaHtml('tblWalimuBody', walimu.map(m => `<tr><td>${m.jina}</td><td>${jinaKamiliSomo(m.somo)}</td><td>${m.darasa}</td><td>${m.classTeacher}</td></tr>`).join(""));
+            wekaHtml('tblMitihaniBody', mitihani.map((ex, i) => `<tr><td>${ex.jina}</td><td>${ex.kidato}</td><td>${ex.hali}</td><td><button class="btn" onclick="mitihani[${i}].hali=mitihani[${i}].hali==='Wazi'?'Limefungwa':'Wazi'; hifadhiZote(); sasishaMajedwali();">Funga / Fungua</button></td></tr>`).join(""));
+            wekaHtml('tblAlumniBody', wahitimu.map(a => `<tr><td>${a.id}</td><td>${a.jina}</td><td>${a.jinsia}</td><td>${a.kidato}</td></tr>`).join(""));
+            wekaHtml('tblInvBody', invigilators.map(x => `<tr><td>${x.date || '-'}</td><td>${x.time || '-'}</td><td>${x.subject || '-'}</td><td>${x.room}</td><td>${x.teacher}</td><td>________</td></tr>`).join(""));
+
+            const clsMarks = somaVal('filterMarksClass', 'Kidato cha 1');
+            wekaHtml('tblJazaAlamaHead', `<tr><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Hali</th>` +
+                masomoYoteTanzania.map(s => `<th>${jinaKamiliSomo(s)}<br><button type="button" onclick="badiliKufuliSomo('${s}')">${subjectLocks[s] ? 'Fungua' : 'Funga'}</button></th>`).join("") + `</tr>`);
+            wekaHtml('tblJazaAlamaBody', wanafunzi.map((w, idx) => ({ w, idx })).filter(o => o.w.kidato === clsMarks).map(({ w, idx }) => {
+                const cols = masomoYoteTanzania.map(s => `<td><input type="number" id="m_${idx}_${s}" value="${w.alama[s] !== undefined ? w.alama[s] : ''}" ${(w.nidhamu !== 'Anasoma' || subjectLocks[s]) ? 'disabled' : ''} style="width:48px;"></td>`).join("");
+                return `<tr><td>${w.id}</td><td>${w.jina}</td><td>${w.jinsia}</td><td>${w.nidhamu}</td>${cols}</tr>`;
+            }).join(""));
+
+            const clsIsal = somaVal('isalClassSelect', 'Kidato cha 2');
+            wekaHtml('tblCaIsalBody', wanafunzi.map((w, idx) => ({ w, idx })).filter(o => o.w.kidato === clsIsal).map(({ w, idx }, n) => {
+                const subs = Object.keys(w.alama).filter(s => Number(w.alama[s]) > 0).map(s => jinaKamiliSomo(s)).join(", ") || "-";
+                return `<tr><td class="no-print"><input type="checkbox" ${w.selectedForExam ? 'checked' : ''} onchange="wanafunzi[${idx}].selectedForExam=this.checked; hifadhiZote(); sasishaMajedwali();" style="width:auto;"></td><td>${n + 1}</td><td>${w.id}</td><td>${w.jina}</td><td>${w.jinsia}</td><td>${subs}</td><td><input type="number" value="${w.caScore || 0}" onchange="wanafunzi[${idx}].caScore=this.value; hifadhiZote();" style="width:55px;"></td><td>________</td></tr>`;
+            }).join(""));
+
             const examOpts = mitihani.map(ex => `<option value="${ex.jina}">${ex.jina} (${ex.kidato})</option>`).join("");
-            ['tplExamSelect', 'activeExamMarksSelect', 'mergeExam1', 'mergeExam2'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = examOpts;
-            });
-            const selCl = document.getElementById('selectClearanceStd');
-            if (selCl) {
-                const cur = selCl.value;
-                selCl.innerHTML = wanafunzi.map((w, i) => `<option value="${i}">${w.id} - ${w.jina} (${w.kidato})</option>`).join("");
-                if (cur !== "" && wanafunzi[cur]) selCl.value = cur;
+            ['tplExamSelect', 'activeExamMarksSelect', 'mergeExam1', 'mergeExam2'].forEach(id => { if ($id(id)) $id(id).innerHTML = examOpts; });
+            if ($id('selectClearanceStd')) {
+                const cur = $id('selectClearanceStd').value;
+                $id('selectClearanceStd').innerHTML = wanafunzi.map((w, i) => `<option value="${i}">${w.id} - ${w.jina} (${w.kidato})</option>`).join("");
+                if (cur !== "" && wanafunzi[cur]) $id('selectClearanceStd').value = cur;
             }
+            let bSum = 0;
+            wekaHtml('tblBajetiBody', bajetiItems.map(b => { bSum += b.total; return `<tr><td>${b.item}</td><td>${b.qty}</td><td>${b.price.toLocaleString()}</td><td>${b.total.toLocaleString()}</td></tr>`; }).join(""));
+            wekaTxt('bajetiTotal', bSum.toLocaleString());
+            wekaHtml('tblMaombiBody', maombiFedha.map(r => `<tr><td>${r.tarehe}</td><td>${r.sababu}</td><td>${r.kiasi.toLocaleString()}</td><td>${r.mhasibu}</td><td>${r.mkuu}</td></tr>`).join(""));
+
             onyeshaMatokeoRasmi();
             zalishaRipotiKuu();
             onyeshaFomuClearance();
-            const tbB = document.getElementById('tblBajetiBody');
-            if (tbB) {
-                let sum = 0;
-                tbB.innerHTML = bajetiItems.map(b => { sum += b.total; return `<tr><td>${b.item}</td><td>${b.qty}</td><td>${b.price.toLocaleString()}</td><td>${b.total.toLocaleString()}</td></tr>`; }).join("");
-                document.getElementById('bajetiTotal').innerText = sum.toLocaleString();
-            }
-            const tbReq = document.getElementById('tblMaombiBody');
-            if (tbReq) tbReq.innerHTML = maombiFedha.map(r => `<tr><td>${r.tarehe}</td><td>${r.sababu}</td><td>${r.kiasi.toLocaleString()}</td><td>${r.mhasibu}</td><td>${r.mkuu}</td></tr>`).join("");
         }
         window.onload = function() {
             pakiaWasifuAliyeingia();
@@ -1422,6 +1275,3 @@
     </script>
 </body>
 </html>
-
-
-      
