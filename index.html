@@ -311,38 +311,48 @@
             onyeshaSehemu('loginView');
         }
 
-        function fanyaLogin() {
+
+                function fanyaLogin() {
             const rawLoginId = document.getElementById('loginId').value.trim();
             const loginPass = document.getElementById('loginPass').value.trim();
             const cleanPhoneLogin = safishaNambaSimu(rawLoginId);
-
-            const user = mfumoUsers.find(u => 
+            const user = mfumoUsers.find(u =>
                 (u.phone === cleanPhoneLogin || u.email.toLowerCase() === rawLoginId.toLowerCase()) && u.pass === loginPass
             );
-
             if (!user) {
                 alert("Taarifa za kuingia si sahihi!");
                 return;
             }
-
             if (user.status !== "Approved") {
                 alert("Akaunti yako bado inasubiri uthibitisho wa IT wa Shule ya Sekondari Sangabuye.");
                 return;
             }
+            localStorage.setItem('sangabuye_active_role', user.role);
+            localStorage.setItem('sangabuye_active_user', JSON.stringify({
+                name: user.name,
+                role: user.role,
+                phone: user.phone,
+                email: user.email
+            }));
+
+            const kurasaZaIdara = {
+                "Mtaaluma": "taaluma.html",
+                "Mwalimu": "mwalimu.html"
+            };
 
             if (user.role === "IT") {
                 onyeshaSehemu('itDashboardView');
                 onyeshaOrodhaYaIT();
-            } else if (user.role === "Mtaaluma") {
-                window.location.href = "taaluma.html";
+            } else if (kurasaZaIdara[user.role]) {
+                window.location.href = kurasaZaIdara[user.role];
             } else {
                 onyeshaSehemu('generalUserView');
                 document.getElementById('welcomeUserBanner').innerText = user.name + " (" + user.role + ")";
                 document.getElementById('userRoleHeading').innerText = "Ofisi ya " + user.role + " - SANGABUYE SMART";
                 document.getElementById('roleDescription').innerText = maelezoYaIdara[user.role] || "";
-                
+                const wanafunziHai = JSON.parse(localStorage.getItem('sangabuye_students')) || [];
                 const tbody = document.getElementById('sharedStudentsTable');
-                tbody.innerHTML = wanafunziKutokaTaaluma.map(w => `
+                tbody.innerHTML = wanafunziHai.map(w => `
                     <tr>
                         <td><strong>${w.id}</strong></td>
                         <td>${w.jina}</td>
