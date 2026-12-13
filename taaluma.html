@@ -87,31 +87,31 @@
             <p>S.L.P 11898, Ilemela - Mwanza | Kituo: S1912</p>
         </div>
         <div class="menu-item">
-            <button class="menu-btn" onclick="funguaSehemu('dashHome')">Dashibodi & Takwimu</button>
+            <button class="menu-btn" onclick="funguaSehemu('dashHome')">Dashibodi &amp; Takwimu</button>
         </div>
         <div class="menu-item">
             <button class="menu-btn" onclick="toggleSub('subWanafunzi')">Usajili wa Wanafunzi <span>▾</span></button>
             <div class="submenu" id="subWanafunzi">
-                <a onclick="funguaSehemu('secSajiliMwanafunzi')">Sajili Mwanafunzi & Bulk Excel</a>
-                <a onclick="funguaSehemu('secOrodhaWanafunzi')">Orodha (Wasichana -> Wavulana)</a>
-                <a onclick="funguaSehemu('secPandishaMadarasa')">Pandisha Madarasa & Wahitimu</a>
+                <a onclick="funguaSehemu('secSajiliMwanafunzi')">Sajili Mwanafunzi &amp; Bulk Excel</a>
+                <a onclick="funguaSehemu('secOrodhaWanafunzi')">Orodha (Wasichana -&gt; Wavulana)</a>
+                <a onclick="funguaSehemu('secPandishaMadarasa')">Pandisha Madarasa &amp; Wahitimu</a>
             </div>
         </div>
         <div class="menu-item">
             <button class="menu-btn" onclick="toggleSub('subWalimu')">Usimamizi wa Walimu <span>▾</span></button>
             <div class="submenu" id="subWalimu">
-                <a onclick="funguaSehemu('secSajiliMwalimu')">Sajili Walimu & Bulk Excel</a>
+                <a onclick="funguaSehemu('secSajiliMwalimu')">Sajili Walimu &amp; Bulk Excel</a>
             </div>
         </div>
         <div class="menu-item">
-            <button class="menu-btn" onclick="toggleSub('subMitihani')">Mitihani, CA, ISAL & Vyumba <span>▾</span></button>
+            <button class="menu-btn" onclick="toggleSub('subMitihani')">Mitihani, CA, ISAL &amp; Ratiba <span>▾</span></button>
             <div class="submenu" id="subMitihani">
-                <a onclick="funguaSehemu('secUndaMtihani')">Sajili Mitihani & Dirisha la Alama</a>
-                <a onclick="funguaSehemu('secTemplatesAlama')">Pakua & Pandisha Templates (Masomo 31)</a>
-                <a onclick="funguaSehemu('secJazaAlama')">Jaza Alama & Kufuli kwa Somo</a>
-                <a onclick="funguaSehemu('secCaIsal')">CA & ISAL (Watahiniwa wa Shule)</a>
+                <a onclick="funguaSehemu('secUndaMtihani')">Sajili Mitihani &amp; Majaribio (TZ)</a>
+                <a onclick="funguaSehemu('secTemplatesAlama')">Pakua &amp; Pandisha Templates (Masomo 31)</a>
+                <a onclick="funguaSehemu('secJazaAlama')">Jaza Alama &amp; Kufuli kwa Somo</a>
+                <a onclick="funguaSehemu('secCaIsal')">ISAL &amp; CA (Mpangilio Rasmi)</a>
                 <a onclick="funguaSehemu('secVyumbaMtihani')">Mpangilio wa Viti Vyumbani (40/Chumba)</a>
-                <a onclick="funguaSehemu('secUsimamiziVyumba')">Ratiba & Usimamizi wa Vyumba</a>
+                <a onclick="funguaSehemu('secUsimamiziVyumba')">Ratiba ya Mtihani &amp; Usimamizi (A4)</a>
                 <a onclick="funguaSehemu('secUnganishaMitihani')">Unganisha Mitihani Miwili</a>
             </div>
         </div>
@@ -127,7 +127,7 @@
             <button class="menu-btn" onclick="funguaSehemu('secClearance')">Fomu ya Clearance (Vitengo Vyote)</button>
         </div>
         <div class="menu-item">
-            <button class="menu-btn" onclick="toggleSub('subFedha')">Bajeti & Maombi ya Fedha <span>▾</span></button>
+            <button class="menu-btn" onclick="toggleSub('subFedha')">Bajeti &amp; Maombi ya Fedha <span>▾</span></button>
             <div class="submenu" id="subFedha">
                 <a onclick="funguaSehemu('secBajeti')">Andaa Bajeti ya Taaluma</a>
                 <a onclick="funguaSehemu('secMaombiFedha')">Maombi ya Matumizi (Kiserikali)</a>
@@ -146,19 +146,19 @@
             <div style="display:flex; align-items:center; gap:15px;">
                 <div class="profile-chip" onclick="funguaSehemu('secProfile')">
                     <div style="text-align:right;">
-                        <div style="font-weight:bold; font-size:13px; color:var(--primary);" id="topUserName">Mtumiaji</div>
-                        <div style="font-size:11px; color:#666;" id="topUserRole">Idara</div>
+                        <div style="font-weight:bold; font-size:13px; color:var(--primary);" id="topUserName">-</div>
+                        <div style="font-size:11px; color:#666;" id="topUserRole">-</div>
                     </div>
                     <img id="topUserPic" src="https://flaticon.com" alt="Picha">
                 </div>
-                <button class="btn btn-red" style="padding:6px 10px; font-size:12px;" onclick="window.location.href='index.html'">Toka</button>
+                <button class="btn btn-red" style="padding:6px 10px; font-size:12px;" onclick="tokaKwaUsalama()">Toka</button>
             </div>
         </div>
         <div class="content">
             <div id="dashHome" class="section-view active" style="background:transparent; box-shadow:none; padding:0;">
                 <div class="cards-grid">
-                    <div class="card"><h4>Jumla ya Wanafunzi</h4><div class="num" id="statTotalStds">0</div><small>Wasichana & Wavulana (S1912)</small></div>
-                    <div class="card" style="border-top-color:#38a169;"><h4>Walimu Waliosajiliwa</h4><div class="num" id="statTotalTeachers">0</div><small>Wamepangiwa masomo & madarasa</small></div>
+                    <div class="card"><h4>Jumla ya Wanafunzi</h4><div class="num" id="statTotalStds">0</div><small>Wasichana &amp; Wavulana (S1912)</small></div>
+                    <div class="card" style="border-top-color:#38a169;"><h4>Walimu Waliosajiliwa</h4><div class="num" id="statTotalTeachers">0</div><small>Wamepangiwa masomo &amp; madarasa</small></div>
                     <div class="card" style="border-top-color:#e53e3e;"><h4>Waliositishwa Nidhamu</h4><div class="num" id="statSuspended">0</div><small>Hawaruhusiwi kufanya mtihani</small></div>
                     <div class="card" style="border-top-color:#dd6b20;"><h4>Mitihani Iliyosajiliwa</h4><div class="num" id="statExams">0</div><small>Dirisha la alama linadhibitiwa</small></div>
                 </div>
@@ -238,7 +238,7 @@
                 </table>
             </div>
             <div id="secPandishaMadarasa" class="section-view">
-                <h3>Kupandisha Madarasa & Kumbukumbu za Wahitimu</h3>
+                <h3>Kupandisha Madarasa &amp; Kumbukumbu za Wahitimu</h3>
                 <p style="font-size:13px; color:#555;">Kidato cha 1–3 na 5 vinapanda darasa; wahitimu wa Kidato cha 4 na 6 wanahifadhiwa kwenye kumbukumbu za shule.</p>
                 <button class="btn btn-orange" onclick="pandishaMadarasaYote()">Pandisha Madarasa Sasa</button>
                 <table>
@@ -247,7 +247,7 @@
                 </table>
             </div>
             <div id="secSajiliMwalimu" class="section-view">
-                <h3>Sajili Walimu & Panga Masomo (Mmoja Mmoja au Bulk Excel/CSV)</h3>
+                <h3>Sajili Walimu &amp; Panga Masomo (Mmoja Mmoja au Bulk Excel/CSV)</h3>
                 <div class="bulk-box">
                     <strong>Kupanga Walimu kwa Wingi (Bulk Import):</strong> Pakua Template, jaza majina ya walimu, masomo yao, na madarasa wanayofundisha, kisha ipandishe:
                     <div style="display:flex; gap:15px; flex-wrap:wrap; margin-top:10px; align-items:center;">
@@ -270,16 +270,44 @@
                     </div>
                     <div><label>Mwalimu wa Darasa (Class Teacher)?</label><select id="tIsClassTeacher"><option value="Hapana">Hapana</option><option value="Ndiyo">Ndiyo (Mwalimu wa Darasa)</option></select></div>
                 </div>
-                <button class="btn" onclick="sajiliMwalimu()">+ Sajili & Panga Somo</button>
+                <button class="btn" onclick="sajiliMwalimu()">+ Sajili &amp; Panga Somo</button>
                 <table>
                     <thead><tr><th>Jina la Mwalimu</th><th>Somo</th><th>Darasa</th><th>Mwalimu wa Darasa</th></tr></thead>
                     <tbody id="tblWalimuBody"></tbody>
                 </table>
             </div>
             <div id="secUndaMtihani" class="section-view">
-                <h3>Sajili Mitihani Mingi & Fungua / Funga Dirisha la Kutuma Alama</h3>
+                <h3>Sajili Mitihani &amp; Majaribio Yote (Tanzania)</h3>
                 <div class="form-row">
-                    <div><label>Jina la Mtihani:</label><input type="text" id="examTitle" placeholder="Mfano: Mtihani wa Muhula wa Pili, 2026"></div>
+                    <div>
+                        <label>Chagua Mtihani / Jaribio:</label>
+                        <select id="examPreset" onchange="if(this.value !== 'CUSTOM') document.getElementById('examTitle').value = this.value; else document.getElementById('examTitle').value = '';">
+                            <option value="">-- Chagua Aina ya Mtihani --</option>
+                            <option value="JARIBIO LA WIKI">Jaribio la Wiki (Weekly Test)</option>
+                            <option value="JARIBIO LA MWEZI">Jaribio la Mwezi (Monthly Test)</option>
+                            <option value="MTIHANI WA NUSU MUHULA WA KWANZA">Mtihani wa Nusu Muhula wa Kwanza (Midterm I)</option>
+                            <option value="MTIHANI WA MUHULA WA KWANZA">Mtihani wa Muhula wa Kwanza (Terminal)</option>
+                            <option value="MTIHANI WA NUSU MUHULA WA PILI">Mtihani wa Nusu Muhula wa Pili (Midterm II)</option>
+                            <option value="MTIHANI WA MWAKA">Mtihani wa Mwaka (Annual)</option>
+                            <option value="MTIHANI WA KAMBI YA MASOMO">Mtihani wa Kambi ya Masomo</option>
+                            <option value="MTIHANI WA PAMOJA WA SHULE">Mtihani wa Pamoja wa Shule (Joint)</option>
+                            <option value="MTIHANI WA KATA">Mtihani wa Kata (Ward Exam)</option>
+                            <option value="MTIHANI WA WILAYA">Mtihani wa Wilaya (District Exam)</option>
+                            <option value="MTIHANI WA MKOA">Mtihani wa Mkoa (Regional Exam)</option>
+                            <option value="MTIHANI WA KANDA">Mtihani wa Kanda (Zonal Exam)</option>
+                            <option value="PRE-MOCK KIDATO CHA PILI">Pre-Mock Kidato cha Pili</option>
+                            <option value="MOCK KIDATO CHA PILI">Mock Kidato cha Pili</option>
+                            <option value="UPIMAJI WA KITAIFA KIDATO CHA PILI">Upimaji wa Kitaifa Kidato cha Pili</option>
+                            <option value="PRE-MOCK KIDATO CHA NNE">Pre-Mock Kidato cha Nne</option>
+                            <option value="MOCK KIDATO CHA NNE">Mock Kidato cha Nne</option>
+                            <option value="MTIHANI WA TAIFA KIDATO CHA NNE">Mtihani wa Taifa Kidato cha Nne</option>
+                            <option value="PRE-MOCK KIDATO CHA SITA">Pre-Mock Kidato cha Sita</option>
+                            <option value="MOCK KIDATO CHA SITA">Mock Kidato cha Sita</option>
+                            <option value="MTIHANI WA TAIFA KIDATO CHA SITA">Mtihani wa Taifa Kidato cha Sita</option>
+                            <option value="CUSTOM">-- Andika Jina Lako Mwenyewe --</option>
+                        </select>
+                    </div>
+                    <div><label>Jina Rasmi la Mtihani (Andika / Ongeza):</label><input type="text" id="examTitle" placeholder="Andika au hariri jina la mtihani"></div>
                     <div><label>Kidato Husika:</label>
                         <select id="examClass">
                             <option value="Kidato cha 1">Kidato cha 1</option>
@@ -290,7 +318,7 @@
                             <option value="Kidato cha 6">Kidato cha 6</option>
                         </select>
                     </div>
-                    <div><label>Hali ya Dirisha la Alama:</label><select id="examWindow"><option value="Wazi">Wazi (Walimu Wanaweza Kujaza & Kutuma)</option><option value="Limefungwa">Limefungwa (Hakuna Kutuma Alama)</option></select></div>
+                    <div><label>Hali ya Dirisha la Alama:</label><select id="examWindow"><option value="Wazi">Wazi (Walimu Wanaweza Kujaza &amp; Kutuma)</option><option value="Limefungwa">Limefungwa (Hakuna Kutuma Alama)</option></select></div>
                 </div>
                 <button class="btn btn-green" onclick="sajiliMtihani()">+ Sajili Mtihani Mpya</button>
                 <table>
@@ -299,9 +327,13 @@
                 </table>
             </div>
             <div id="secTemplatesAlama" class="section-view">
-                <h3>Pakua & Pandisha Templates za Alama (Masomo Yote Yanayofundishwa Tanzania)</h3>
-                <p style="font-size:13px; color:#4a5568;">Chagua <strong>Kidato</strong>, weka tiki kwenye masomo unayotaka (hata yote 31), pakua <em>Worksheet</em> moja yenye majina yaliyopangwa (Wasichana A–Z kisha Wavulana A–Z), kisha ipandishe kwa mpigo.</p>
+                <h3>Pakua &amp; Pandisha Templates za Alama (Masomo Yote 31)</h3>
+                <p style="font-size:13px; color:#4a5568;">Chagua <strong>Mtihani Uliosajiliwa</strong> na <strong>Kidato</strong>; faili la Excel/CSV linabeba kichwa cha jina la mtihani huo ili mwalimu alione moja kwa moja.</p>
                 <div class="form-row">
+                    <div>
+                        <label>Chagua Mtihani Uliosajiliwa:</label>
+                        <select id="tplExamSelect"></select>
+                    </div>
                     <div>
                         <label>Chagua Kidato cha Kupakua Worksheet:</label>
                         <select id="tplClassSelect">
@@ -325,7 +357,7 @@
                 </div>
             </div>
             <div id="secJazaAlama" class="section-view">
-                <h3>Jaza Alama za Masomo Yote 31 & Funga / Fungua Kila Somo</h3>
+                <h3>Jaza Alama za Masomo Yote 31 &amp; Funga / Fungua Kila Somo</h3>
                 <div class="form-row">
                     <div>
                         <label>Chagua Kidato cha Kujaza Alama:</label>
@@ -339,7 +371,7 @@
                         </select>
                     </div>
                     <div>
-                        <label>Hifadhi Kwenye Mtihani:</label>
+                        <label>Mtihani Husika (Uliosajiliwa):</label>
                         <select id="activeExamMarksSelect"></select>
                     </div>
                 </div>
@@ -348,12 +380,12 @@
                 </div>
                 <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
                     <button class="btn btn-green" onclick="hifadhiAlamaZote()">Hifadhi Alama</button>
-                    <button class="btn" onclick="zalishaNaSambazaMatokeo()">Zalisha & Sambaza Matokeo</button>
+                    <button class="btn" onclick="zalishaNaSambazaMatokeo()">Zalisha &amp; Sambaza Matokeo</button>
                     <button class="btn btn-orange" onclick="funguaSehemu('secUnganishaMitihani')">Unganisha Mitihani Miwili</button>
                 </div>
             </div>
             <div id="secCaIsal" class="section-view">
-                <h3>CA (Continuous Assessment) & ISAL (Watahiniwa Waliochaguliwa Kufanya Mtihani)</h3>
+                <h3>Orodha Rasmi ya Watahiniwa, Masomo &amp; Alama Endelevu (ISAL &amp; CA)</h3>
                 <div class="no-print form-row">
                     <div>
                         <label>Chagua Kidato:</label>
@@ -368,16 +400,16 @@
                     </div>
                     <div style="display:flex; align-items:flex-end; gap:10px;">
                         <button class="btn btn-green" onclick="pakuaIsalCsv()">Pakua Orodha ya ISAL (.CSV)</button>
-                        <button class="btn btn-orange" onclick="chapishaSehemu('printAreaIsal')">Chapisha ISAL (A4)</button>
+                        <button class="btn btn-orange" onclick="chapishaSehemu('printAreaIsal')">Pakua / Chapisha A4 PDF</button>
                     </div>
                 </div>
-                <div id="printAreaIsal" style="border:1px solid #ccc; padding:15px; background:white;">
-                    <div style="text-align:center; border-bottom:2px solid #0f2942; padding-bottom:8px;">
-                        <strong>SHULE YA SEKONDARI SANGABUYE - KITUO S1912</strong><br>
-                        <span style="font-size:12px;">ORODHA YA WATAHINIWA WALIOCHAGULIWA & ALAMA ENDELEVU (CA & ISAL)</span>
+                <div id="printAreaIsal" class="a4-report-sheet">
+                    <div style="text-align:center; border-bottom:2px solid #0f2942; padding-bottom:4px;">
+                        <strong>JAMHURI YA MUUNGANO WA TANZANIA — SHULE YA SEKONDARI SANGABUYE (KITUO: S1912)</strong><br>
+                        <span style="font-size:9px;">ORODHA RASMI YA WATAHINIWA, MASOMO &amp; ALAMA ENDELEVU (ISAL &amp; CA)</span>
                     </div>
                     <table>
-                        <thead><tr><th class="no-print">Chagua Mtihani</th><th>CNO</th><th>Jina Kamili la Mtahiniwa (F -> M)</th><th>Jinsia</th><th>Wastani wa CA (%)</th><th>Hali ya Uthibitisho</th></tr></thead>
+                        <thead><tr><th class="no-print">Chagua</th><th>Na.</th><th>CNO</th><th>JINA KAMILI LA MTAHINIWA</th><th>JINSIA</th><th>MASOMO ALIYOSAJILIWA</th><th>CA (%)</th><th>SAINI</th></tr></thead>
                         <tbody id="tblCaIsalBody"></tbody>
                     </table>
                 </div>
@@ -399,23 +431,35 @@
                     </div>
                     <div style="display:flex; align-items:flex-end; gap:10px;">
                         <button class="btn btn-green" onclick="andaaVyumbaVyaMtihani()">Andaa Mpangilio wa Viti (40/Chumba)</button>
-                        <button class="btn btn-orange" onclick="chapishaSehemu('examRoomsOutput')">Chapisha Orodha za Vyumba (A4)</button>
+                        <button class="btn btn-orange" onclick="chapishaSehemu('examRoomsOutput')">Pakua / Chapisha A4 PDF</button>
                     </div>
                 </div>
                 <div id="examRoomsOutput" style="margin-top:15px;"></div>
             </div>
             <div id="secUsimamiziVyumba" class="section-view">
-                <h3>Ratiba ya Vipindi & Usimamizi wa Vyumba vya Mtihani</h3>
-                <div class="form-row">
-                    <div><label>Chumba Na.:</label><input type="text" id="invRoom" placeholder="Mfano: Chumba 1"></div>
+                <h3>Ratiba ya Mtihani &amp; Usimamizi wa Vyumba (A4 PDF &amp; Tuma kwa Wote)</h3>
+                <div class="no-print form-row">
+                    <div><label>Tarehe:</label><input type="date" id="ttDate"></div>
+                    <div><label>Muda (Mwanzo - Mwisho):</label><input type="text" id="ttTime" placeholder="08:00 - 11:00"></div>
+                    <div><label>Somo:</label><select id="ttSubject"></select></div>
+                    <div><label>Chumba Na.:</label><input type="text" id="invRoom" placeholder="Chumba 1"></div>
                     <div><label>Mwalimu Msimamizi:</label><input type="text" id="invTeacher" placeholder="Jina la mwalimu"></div>
-                    <div><label>Siku & Muda:</label><input type="text" id="invTime" placeholder="Jumatatu 08:00 - 10:30"></div>
                 </div>
-                <button class="btn btn-green" onclick="hifadhiMsimamiziChumba()">+ Panga Msimamizi</button>
-                <table><thead><tr><th>Chumba</th><th>Msimamizi</th><th>Siku & Muda</th></tr></thead><tbody id="tblInvBody"></tbody></table>
+                <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                    <button class="btn btn-green" onclick="hifadhiMsimamiziChumba()">+ Ongeza Kwenye Ratiba</button>
+                    <button class="btn" onclick="tumaRatibaKwaWote()">Tuma Ratiba kwa Watumiaji Wote</button>
+                    <button class="btn btn-orange" onclick="chapishaSehemu('examTimetablePrint')">Pakua / Chapisha A4 PDF</button>
+                </div>
+                <div id="examTimetablePrint" class="a4-report-sheet">
+                    <div style="text-align:center; border-bottom:2px solid #0f2942; padding-bottom:4px;">
+                        <strong>JAMHURI YA MUUNGANO WA TANZANIA — SHULE YA SEKONDARI SANGABUYE (S1912)</strong><br>
+                        <span style="font-size:9px;">RATIBA RASMI YA MTIHANI NA USIMAMIZI WA VYUMBA</span>
+                    </div>
+                    <table><thead><tr><th>TAREHE</th><th>MUDA</th><th>SOMO (JINA KAMILI)</th><th>CHUMBA</th><th>MSIMAMIZI</th><th>SAINI</th></tr></thead><tbody id="tblInvBody"></tbody></table>
+                </div>
             </div>
             <div id="secUnganishaMitihani" class="section-view">
-                <h3>Unganisha Alama za Mitihani Miwili (Matokeo & Ripoti Moja)</h3>
+                <h3>Unganisha Alama za Mitihani Miwili (Matokeo &amp; Ripoti Moja)</h3>
                 <div class="no-print form-row">
                     <div>
                         <label>Darasa / Kidato:</label>
@@ -433,7 +477,7 @@
                     <div><label>Kichwa cha Matokeo ya Pamoja:</label><input type="text" id="mergeCustomTitle" placeholder="Mfano: Matokeo ya Pamoja - Muhula wa Pili, 2026"></div>
                 </div>
                 <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn btn-green" onclick="zalishaMatokeoMseto()">Unganisha & Tengeneza Matokeo ya Pamoja</button>
+                    <button class="btn btn-green" onclick="zalishaMatokeoMseto()">Unganisha &amp; Tengeneza Matokeo ya Pamoja</button>
                     <button class="btn" onclick="funguaRipotiKutokaMseto()">Tengeneza Ripoti ya Mzazi ya Pamoja (A4)</button>
                     <button class="btn btn-orange" onclick="chapishaSehemu('mergedResultsBox')">Chapisha Matokeo ya Pamoja</button>
                 </div>
@@ -510,9 +554,9 @@
                         <label>Chagua Aina ya Ripoti Kutoka Kwenye Data za Mfumo:</label>
                         <select id="selectSystemReport" onchange="zalishaRipotiKuu()">
                             <option value="1">1. Orodha ya Wanafunzi (Wasichana A-Z kisha Wavulana A-Z)</option>
-                            <option value="2">2. Orodha ya Watahiniwa wa CA & ISAL</option>
+                            <option value="2">2. Orodha ya Watahiniwa wa CA &amp; ISAL</option>
                             <option value="3">3. Ripoti ya Wanafunzi Waliositishwa na Nidhamu</option>
-                            <option value="4">4. Orodha ya Walimu & Mgawanyo wa Masomo</option>
+                            <option value="4">4. Orodha ya Walimu &amp; Mgawanyo wa Masomo</option>
                             <option value="5">5. Ripoti ya Bajeti ya Ofisi ya Taaluma</option>
                         </select>
                     </div>
@@ -533,7 +577,7 @@
                 <div id="clearancePrintBox" style="border:2px solid #0f2942; padding:20px; background:white; max-width:850px; margin:auto;"></div>
             </div>
             <div id="secBajeti" class="section-view">
-                <h3>Andaa Bajeti ya Ofisi ya Taaluma (Kutuma kwa Mhasibu & Mkuu wa Shule)</h3>
+                <h3>Andaa Bajeti ya Ofisi ya Taaluma (Kutuma kwa Mhasibu &amp; Mkuu wa Shule)</h3>
                 <div class="form-row">
                     <div><label>Kifungu / Hitaji:</label><input type="text" id="bItem" placeholder="Andika hitaji la taaluma"></div>
                     <div><label>Idadi:</label><input type="number" id="bQty" placeholder="0"></div>
@@ -542,11 +586,11 @@
                 <button class="btn" onclick="ongezaKifunguBajeti()">+ Ongeza Kwenye Bajeti</button>
                 <table><thead><tr><th>Maelezo ya Hitaji</th><th>Idadi</th><th>Bei ya Kizio</th><th>Jumla (TZS)</th></tr></thead><tbody id="tblBajetiBody"></tbody></table>
                 <div style="margin-top:12px; font-weight:bold; font-size:16px;">Jumla Kuu ya Bajeti: TZS <span id="bajetiTotal">0</span></div>
-                <button class="btn btn-green" style="margin-top:10px;" onclick="hifadhiNaTumaBajeti()">Tuma Bajeti kwa Mhasibu & Mkuu wa Shule</button>
+                <button class="btn btn-green" style="margin-top:10px;" onclick="hifadhiNaTumaBajeti()">Tuma Bajeti kwa Mhasibu &amp; Mkuu wa Shule</button>
             </div>
             <div id="secMaombiFedha" class="section-view">
                 <h3>Maombi ya Matumizi ya Fedha (Utaratibu wa Kiserikali)</h3>
-                <p style="font-size:13px; color:#555;">Mlolongo: <strong>1. Mtaaluma (Mwombaji) -> 2. Mhasibu (Uhakiki wa Bajeti) -> 3. Mkuu wa Shule (Idhini ya Mwisho)</strong></p>
+                <p style="font-size:13px; color:#555;">Mlolongo: <strong>1. Mtaaluma (Mwombaji) -&gt; 2. Mhasibu (Uhakiki wa Bajeti) -&gt; 3. Mkuu wa Shule (Idhini ya Mwisho)</strong></p>
                 <div class="form-row">
                     <div><label>Sababu ya Maombi / Kazi:</label><input type="text" id="reqPurpose" placeholder="Andika sababu ya maombi"></div>
                     <div><label>Kiasi Kinachoombwa (TZS):</label><input type="number" id="reqAmount" placeholder="0"></div>
@@ -559,8 +603,8 @@
                 <div style="display:flex; gap:20px; align-items:center;">
                     <img id="profPicLarge" src="https://flaticon.com" style="width:90px; height:90px; border-radius:50%; border:3px solid var(--primary);">
                     <div>
-                        <h4 style="margin:0; font-size:18px;" id="profFullName">Mtumiaji</h4>
-                        <p style="margin:4px 0; color:#555;">Cheo / Idara: <strong id="profRoleName">Idara</strong></p>
+                        <h4 style="margin:0; font-size:18px;" id="profFullName">-</h4>
+                        <p style="margin:4px 0; color:#555;">Cheo / Idara: <strong id="profRoleName">-</strong></p>
                         <p style="margin:4px 0; color:#555;">Mawasiliano: <strong id="profContactInfo">-</strong></p>
                         <p style="margin:4px 0; color:#555;">Kituo: <strong>Shule ya Sekondari Sangabuye (S1912)</strong></p>
                         <label style="margin-top:10px;">Weka / Badili Picha Yako:</label>
@@ -618,56 +662,41 @@
             localStorage.setItem('sangabuye_alumni', JSON.stringify(wahitimu));
             localStorage.setItem('sangabuye_exam_scores', JSON.stringify(examScores));
         }
-        function pataCheoChaAliyeingia() {
-            const savedRole = localStorage.getItem('sangabuye_active_role');
-            if (savedRole) return savedRole;
+        function pataMtumiajiAliyeingia() {
+            const direct = JSON.parse(localStorage.getItem('sangabuye_active_user') || 'null');
+            if (direct && direct.role) return direct;
+            const role = localStorage.getItem('sangabuye_active_role') || "Mtaaluma";
             const users = JSON.parse(localStorage.getItem('sangabuye_users')) || [];
-            const active = users.find(u => u.status === "Approved");
-            return active ? active.role : "Mtaaluma";
+            return users.find(u => u.role === role && u.status === "Approved") || { name: role, role: role, phone: "", email: "" };
+        }
+        function pataCheoChaAliyeingia() {
+            return pataMtumiajiAliyeingia().role;
         }
         function pakiaWasifuAliyeingia() {
-            const users = JSON.parse(localStorage.getItem('sangabuye_users')) || [];
-            const activeRole = pataCheoChaAliyeingia();
-            const activeUser = users.find(u => u.role === activeRole && u.status === "Approved") || users[0];
-            if (activeUser) {
-                document.getElementById('topUserName').innerText = activeUser.name;
-                document.getElementById('topUserRole').innerText = activeUser.role + " (S1912)";
-                document.getElementById('profFullName').innerText = activeUser.name;
-                document.getElementById('profRoleName').innerText = activeUser.role;
-                document.getElementById('profContactInfo').innerText = `+${activeUser.phone} | ${activeUser.email}`;
-            }
-            const savedPic = localStorage.getItem('sangabuye_profile_pic');
+            const activeUser = pataMtumiajiAliyeingia();
+            document.getElementById('topUserName').innerText = activeUser.name;
+            document.getElementById('topUserRole').innerText = activeUser.role + " (S1912)";
+            document.getElementById('profFullName').innerText = activeUser.name;
+            document.getElementById('profRoleName').innerText = activeUser.role;
+            document.getElementById('profContactInfo').innerText = activeUser.email ? `+${activeUser.phone} | ${activeUser.email}` : "-";
+            const picKey = 'sangabuye_profile_pic_' + (activeUser.email || activeUser.role);
+            const savedPic = localStorage.getItem(picKey);
             if (savedPic) {
                 document.getElementById('topUserPic').src = savedPic;
                 document.getElementById('profPicLarge').src = savedPic;
             }
         }
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
-        function toggleSub(id) { document.getElementById(id).classList.toggle('open'); }
-        function funguaSehemu(secId) {
-            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-            document.getElementById(secId).classList.add('active');
-            sasishaMajedwali();
+        function tokaKwaUsalama() {
+            localStorage.removeItem('sangabuye_active_user');
+            localStorage.removeItem('sangabuye_active_role');
+            window.location.href = 'index.html';
         }
-        function chapishaSehemu(elementId) {
-            document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
-            document.getElementById(elementId).classList.add('print-target');
-            window.print();
-        }
-        function pataGrade(al) {
-            if (al >= 75) return "A";
-            if (al >= 65) return "B";
-            if (al >= 45) return "C";
-            if (al >= 30) return "D";
-            return "F";
-        }
-        function pataPoint(grade) { return { A: 1, B: 2, C: 3, D: 4, F: 5 }[grade] || 5; }
-        function maelezoDaraja(gr) { return { A: "BORA SANA", B: "VIZURI SANA", C: "VIZURI", D: "INARIDHISHA", F: "HAFIFU" }[gr] || "-"; }
         function jazaMasomoKilaMahali() {
-            const tSub = document.getElementById('tSubject');
-            if (tSub && tSub.options.length === 0) {
-                tSub.innerHTML = masomoYoteTanzania.map(s => `<option value="${s}">${jinaKamiliSomo(s)}</option>`).join("");
-            }
+            const opts = masomoYoteTanzania.map(s => `<option value="${s}">${jinaKamiliSomo(s)}</option>`).join("");
+            ['tSubject', 'ttSubject'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.options.length === 0) el.innerHTML = opts;
+            });
             const box = document.getElementById('subjectsChecklist');
             if (box && box.innerHTML.trim() === "") {
                 box.innerHTML = masomoYoteTanzania.map(s => `
@@ -699,7 +728,7 @@
                         const id = cols[0].trim().toUpperCase() || `S1912/${String(wanafunzi.length + 1).padStart(4, '0')}`;
                         if (!wanafunzi.find(w => w.id === id)) {
                             wanafunzi.push({
-                                id: id, jina: cols[1].trim().toUpperCase(),
+                                id, jina: cols[1].trim().toUpperCase(),
                                 jinsia: (cols[2] || "F").trim().toUpperCase().startsWith("M") ? "M" : "F",
                                 kidato: cols[3].trim() || "Kidato cha 1",
                                 mkondo: (cols[4] || "A").trim().toUpperCase(),
@@ -738,7 +767,7 @@
             hifadhiZote();
             document.getElementById('stdExamNo').value = "";
             document.getElementById('stdFullName').value = "";
-            alert(`Mwanafunzi ${jina} amesajiliwa na kupangwa kwenye orodha!`);
+            alert(`Mwanafunzi ${jina} amesajiliwa!`);
             funguaSehemu('secOrodhaWanafunzi');
         }
         function pakuaTemplateWalimu() {
@@ -784,7 +813,7 @@
             const jina = document.getElementById('examTitle').value.trim().toUpperCase();
             const kidato = document.getElementById('examClass').value;
             const hali = document.getElementById('examWindow').value;
-            if (!jina) return alert("Weka jina la mtihani.");
+            if (!jina) return alert("Chagua au andika jina la mtihani.");
             mitihani.push({ jina, kidato, hali });
             hifadhiZote();
             document.getElementById('examTitle').value = "";
@@ -792,19 +821,23 @@
         }
         function pakuaTemplateMasomo() {
             const cls = document.getElementById('tplClassSelect').value;
+            const examName = document.getElementById('tplExamSelect').value;
+            if (!examName) return alert("Sajili na uchague mtihani kwanza.");
             const list = wanafunzi.filter(w => w.kidato === cls && w.nidhamu === "Anasoma");
             if (list.length === 0) return alert(`Hakuna wanafunzi waliosajiliwa katika ${cls}.`);
             const checked = Array.from(document.querySelectorAll('.sub-chk:checked')).map(cb => cb.value);
             if (checked.length === 0) return alert("Weka tiki angalau kwenye somo moja.");
-            let csv = "CNO,JINA_KAMILI,JINSIA,KIDATO," + checked.join(",") + "\n";
+            let csv = `MTIHANI,"${examName}",KITUO,S1912,DARASA,"${cls}"\n`;
+            csv += "CNO,JINA_KAMILI,JINSIA,KIDATO," + checked.join(",") + "\n";
             list.forEach(w => {
-                const rowMarks = checked.map(s => (w.alama[s] !== undefined ? w.alama[s] : "")).join(",");
+                const saved = (examScores[examName] && examScores[examName][w.id]) || {};
+                const rowMarks = checked.map(s => (saved[s] !== undefined ? saved[s] : "")).join(",");
                 csv += `${w.id},"${w.jina}",${w.jinsia},${w.kidato},${rowMarks}\n`;
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
-            link.download = `Template_Alama_${cls.replace(/\s+/g,'_')}_S1912.csv`;
+            link.download = `${examName.replace(/\s+/g, '_')}_${cls.replace(/\s+/g, '_')}_S1912.csv`;
             link.click();
         }
         function pandishaAlamaKwaMpigo(event) {
@@ -813,21 +846,30 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 const lines = e.target.result.split("\n").map(l => l.trim()).filter(l => l);
-                const headers = lines[0].split(",");
-                for (let i = 1; i < lines.length; i++) {
+                const hasTitle = lines[0].startsWith("MTIHANI,");
+                const examName = hasTitle ? lines[0].split(",")[1].replace(/"/g, "").trim() : (document.getElementById('tplExamSelect').value || "");
+                const headerIdx = hasTitle ? 1 : 0;
+                const headers = lines[headerIdx].split(",");
+                for (let i = headerIdx + 1; i < lines.length; i++) {
                     const cols = lines[i].split(",");
                     const std = wanafunzi.find(w => w.id === cols[0]);
                     if (std && std.nidhamu === "Anasoma") {
                         for (let c = 4; c < headers.length; c++) {
                             const subj = headers[c];
                             if (masomoYoteTanzania.includes(subj) && cols[c] !== "" && !subjectLocks[subj]) {
-                                std.alama[subj] = parseInt(cols[c], 10);
+                                const sc = parseInt(cols[c], 10);
+                                std.alama[subj] = sc;
+                                if (examName) {
+                                    if (!examScores[examName]) examScores[examName] = {};
+                                    if (!examScores[examName][std.id]) examScores[examName][std.id] = {};
+                                    examScores[examName][std.id][subj] = sc;
+                                }
                             }
                         }
                     }
                 }
                 hifadhiZote();
-                alert("Alama zote kutoka kwenye Worksheet zimepandishwa kikamilifu!");
+                alert(`Alama za "${examName || 'Mtihani'}" zimepandishwa kikamilifu!`);
                 funguaSehemu('secJazaAlama');
             };
             reader.readAsText(file);
@@ -867,12 +909,15 @@
             const cls = document.getElementById('isalClassSelect').value;
             const watahiniwa = wanafunzi.filter(w => w.kidato === cls && w.selectedForExam && w.nidhamu === "Anasoma");
             if (watahiniwa.length === 0) return alert(`Chagua watahiniwa wa ${cls} kwanza.`);
-            let csv = "CNO,JINA_KAMILI,JINSIA,KIDATO,CA_AVERAGE\n";
-            watahiniwa.forEach(w => { csv += `${w.id},"${w.jina}",${w.jinsia},${w.kidato},${w.caScore || 0}\n`; });
+            let csv = "CNO,JINA_KAMILI,JINSIA,KIDATO,MASOMO,CA_AVERAGE\n";
+            watahiniwa.forEach(w => {
+                const subList = Object.keys(w.alama).filter(s => Number(w.alama[s]) > 0).map(s => jinaKamiliSomo(s)).join(" | ");
+                csv += `${w.id},"${w.jina}",${w.jinsia},${w.kidato},"${subList}",${w.caScore || 0}\n`;
+            });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
-            link.download = `ISAL_${cls.replace(/\s+/g,'_')}_S1912.csv`;
+            link.download = `ISAL_${cls.replace(/\s+/g, '_')}_S1912.csv`;
             link.click();
         }
         function andaaVyumbaVyaMtihani() {
@@ -884,39 +929,47 @@
                 return;
             }
             const capacity = 40;
-            const totalRooms = Math.ceil(list.length / capacity);
             let html = "";
-            for (let r = 0; r < totalRooms; r++) {
+            for (let r = 0; r < Math.ceil(list.length / capacity); r++) {
                 const roomStudents = list.slice(r * capacity, (r + 1) * capacity);
                 const rows = roomStudents.map((w, idx) => `
                     <tr><td><strong>Kiti Na. ${idx + 1}</strong></td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>____________________</td></tr>
                 `).join("");
                 html += `
-                    <div class="room-card" style="border:2px solid #0f2942; padding:18px; margin-bottom:20px; background:white;">
-                        <div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:8px;">
+                    <div class="room-card" style="border:2px solid #0f2942; padding:16px; margin-bottom:18px; background:#fff;">
+                        <div style="text-align:center; border-bottom:2px solid #1e6b38; padding-bottom:6px;">
                             <strong>SHULE YA SEKONDARI SANGABUYE (KITUO: S1912)</strong><br>
-                            <h3 style="margin:4px 0; color:#0f2942;">MPANGILIO WA VITI - CHUMBA CHA MTIHANI NA. ${r + 1} (${cls.toUpperCase()})</h3>
-                            <div style="font-size:12px;">Namba za Watahiniwa: <strong>${roomStudents[0].id}</strong> mpaka <strong>${roomStudents[roomStudents.length - 1].id}</strong> | Jumla: <strong>${roomStudents.length} / 40</strong></div>
+                            <h3 style="margin:4px 0; color:#0f2942;">MPANGILIO WA VITI - CHUMBA NA. ${r + 1} (${cls.toUpperCase()})</h3>
+                            <div style="font-size:12px;">Watahiniwa: <strong>${roomStudents[0].id}</strong> - <strong>${roomStudents[roomStudents.length - 1].id}</strong> | Jumla: <strong>${roomStudents.length} / 40</strong></div>
                         </div>
-                        <table>
-                            <thead><tr><th>Namba ya Kiti</th><th>Namba ya Mtihani (CNO)</th><th>Jina Kamili (Wasichana -> Wavulana)</th><th>Jinsia</th><th>Saini ya Mtahiniwa</th></tr></thead>
-                            <tbody>${rows}</tbody>
-                        </table>
+                        <table><thead><tr><th>Kiti</th><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Saini</th></tr></thead><tbody>${rows}</tbody></table>
                     </div>`;
             }
             out.innerHTML = html;
         }
-        function hifadhiMsimamiziChumba() {
+        function ongezaRatibaNaUsimamizi() {
+            const date = document.getElementById('ttDate').value;
+            const time = document.getElementById('ttTime').value.trim();
+            const subject = jinaKamiliSomo(document.getElementById('ttSubject').value);
             const room = document.getElementById('invRoom').value.trim();
             const teacher = document.getElementById('invTeacher').value.trim();
-            const time = document.getElementById('invTime').value.trim();
-            if (!room || !teacher) return;
-            invigilators.push({ room, teacher, time });
+            if (!date || !time || !room || !teacher) return alert("Jaza tarehe, muda, chumba, na msimamizi.");
+            invigilators.push({ date, time, subject, room, teacher });
             hifadhiZote();
-            document.getElementById('invRoom').value = "";
-            document.getElementById('invTeacher').value = "";
-            document.getElementById('invTime').value = "";
             sasishaMajedwali();
+        }
+        function tumaRatibaKwaWote() {
+            if (invigilators.length === 0) return alert("Panga ratiba kwanza kabla ya kuituma.");
+            const broadcasts = JSON.parse(localStorage.getItem('sangabuye_broadcasts') || '[]');
+            const sender = JSON.parse(localStorage.getItem('sangabuye_active_user') || '{}');
+            broadcasts.push({
+                aina: "RATIBA_MTIHANI_NA_USIMAMIZI",
+                tarehe: new Date().toLocaleDateString('sw-TZ'),
+                imetumwaNa: sender.name || "",
+                ratiba: invigilators
+            });
+            localStorage.setItem('sangabuye_broadcasts', JSON.stringify(broadcasts));
+            alert("Ratiba ya mtihani na usimamizi imetumwa kwa watumiaji wote wa mfumo.");
         }
         function kokotoaMwanafunzi(alamaObj) {
             const done = Object.keys(alamaObj || {}).filter(s => alamaObj[s] !== "" && alamaObj[s] !== undefined && Number(alamaObj[s]) > 0);
@@ -958,7 +1011,7 @@
                 return `<tr><td style="text-align:left;"><strong>${name}</strong></td><td>${g.A}</td><td>${g.B}</td><td>${g.C}</td><td>${g.D}</td><td>${g.F}</td><td><strong>${g.jumla}</strong></td></tr>`;
             }).join("") || `<tr><td colspan="7">Hakuna masomo yaliyofanywa bado.</td></tr>`;
             return `<table style="margin-top:12px; text-align:center;">
-                <tr><th colspan="5" style="text-align:center; background:#1e4e79; color:white;">MUHTASARI WA MADARAJA YA UFAULU (DIVISION)</th></tr>
+                <tr><th colspan="5" style="text-align:center; background:#1e4e79; color:#fff;">MUHTASARI WA MADARAJA YA UFAULU (DIVISION)</th></tr>
                 <tr><td><strong>Division I:</strong> ${divs.I}</td><td><strong>Division II:</strong> ${divs.II}</td><td><strong>Division III:</strong> ${divs.III}</td><td><strong>Division IV:</strong> ${divs.IV}</td><td><strong>Division 0:</strong> ${divs["0"]}</td></tr>
             </table>
             <table style="margin-top:8px; text-align:center;">
@@ -972,16 +1025,16 @@
             const cls = document.getElementById('resClassFilter').value;
             const box = document.getElementById('resultsDisplayBox');
             if (!cls) {
-                box.innerHTML = `<p style="text-align:center; padding:25px; color:#555;">Tafadhali chagua <strong>Darasa / Kidato</strong> hapo juu ili kuandaa na kuona matokeo.</p>`;
+                box.innerHTML = `<p style="text-align:center; padding:20px; color:#555;">Tafadhali chagua <strong>Darasa / Kidato</strong> hapo juu.</p>`;
                 return;
             }
             const list = wanafunzi.filter(w => w.kidato === cls && w.nidhamu === "Anasoma");
             if (list.length === 0) {
-                box.innerHTML = `<p style="text-align:center; padding:20px; color:#c53030;">Hakuna wanafunzi au alama za <strong>${cls}</strong> zilizoingizwa bado.</p>`;
+                box.innerHTML = `<p style="text-align:center; padding:16px; color:#c53030;">Hakuna wanafunzi wa ${cls}.</p>`;
                 return;
             }
             const idMode = document.getElementById('resIdentityMode').value;
-            const examTitle = (document.getElementById('resExamTitleInput').value.trim() || (mitihani[0] ? mitihani[0].jina : "Matokeo ya Mtihani wa Shule")).toUpperCase();
+            const examTitle = (document.getElementById('resExamTitleInput').value.trim() || (mitihani[0] ? mitihani[0].jina : "MATOKEO YA MTIHANI")).toUpperCase();
             const idHeader = idMode === "NAME" ? "JINA KAMILI LA MWANAFUNZI" : "NAMBA (CNO)";
             const rows = list.map((w, i) => {
                 const k = kokotoaMwanafunzi(w.alama);
@@ -996,11 +1049,11 @@
             const thead = currentResMode === 'STANDARD'
                 ? `<tr><th>${idHeader}</th><th>JINSIA</th><th>POINTS</th><th>DIV</th><th>MASOMO ALIYOFANYA</th></tr>`
                 : `<tr><th>Na.</th><th>${idHeader}</th><th>Jinsia</th><th>Masomo Aliyofanya</th><th>Wastani</th><th>Points</th><th>Division</th></tr>`;
-            box.innerHTML = `<div style="text-align:center; border-bottom:3px solid #1e6b38; padding-bottom:8px;">
+            box.innerHTML = `<div style="text-align:center; border-bottom:3px solid #1e6b38; padding-bottom:6px;">
                     <div style="font-weight:bold; font-size:12px;">JAMHURI YA MUUNGANO WA TANZANIA — OFISI YA WAZIRI MKUU - TAMISEMI</div>
-                    <h2 style="margin:4px 0; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE (S1912)</h2>
+                    <h2 style="margin:3px 0; color:#0f2942;">SHULE YA SEKONDARI SANGABUYE (S1912)</h2>
                     <div style="font-size:11px;">S.L.P 11898, Ilemela - Mwanza | Kaulimbiu: "Elimu kwa Ukombozi"</div>
-                    <div style="background:#1e6b38; color:#fff; padding:4px; margin-top:6px; font-weight:bold;">${examTitle} — ${cls.toUpperCase()}</div>
+                    <div style="background:#1e6b38; color:#fff; padding:4px; margin-top:5px; font-weight:bold;">${examTitle} — ${cls.toUpperCase()}</div>
                 </div>
                 <table><thead>${thead}</thead><tbody>${rows}</tbody></table>` + jengaMuhtasariMatokeo(list);
         }
@@ -1042,17 +1095,13 @@
             const map = { "Kidato cha 1": "Kidato cha 2", "Kidato cha 2": "Kidato cha 3", "Kidato cha 3": "Kidato cha 4", "Kidato cha 5": "Kidato cha 6" };
             const waliobaki = [];
             wanafunzi.forEach(w => {
-                if (w.kidato === "Kidato cha 4" || w.kidato === "Kidato cha 6") {
-                    wahitimu.push({ id: w.id, jina: w.jina, jinsia: w.jinsia, kidato: w.kidato });
-                } else {
-                    w.kidato = map[w.kidato] || w.kidato;
-                    waliobaki.push(w);
-                }
+                if (w.kidato === "Kidato cha 4" || w.kidato === "Kidato cha 6") wahitimu.push({ id: w.id, jina: w.jina, jinsia: w.jinsia, kidato: w.kidato });
+                else { w.kidato = map[w.kidato] || w.kidato; waliobaki.push(w); }
             });
             wanafunzi = waliobaki;
             hifadhiZote();
             sasishaMajedwali();
-            alert("Madarasa yamepandishwa na wahitimu wamehifadhiwa kwenye kumbukumbu za shule!");
+            alert("Madarasa yamepandishwa na wahitimu wamehifadhiwa!");
         }
         function chujaWanafunziRipoti() {
             const cls = document.getElementById('repClassSelect').value;
@@ -1090,7 +1139,7 @@
             const sortedItems = [...k.items].sort((a, b) => b.alama - a.alama);
             const bora = sortedItems.slice(0, 3).map(x => `${x.somo} (${x.alama}%)`).join(", ") || "-";
             const zaida = sortedItems.slice(-2).map(x => `${x.somo} (${x.alama}%)`).join(", ") || "-";
-            const titleText = activeMergedTitle || (document.getElementById('resExamTitleInput').value.trim()) || "RIPOTI YA MAENDELEO YA MWANAFUNZI KITAALUMA";
+            const titleText = activeMergedTitle || document.getElementById('resExamTitleInput').value.trim() || "RIPOTI YA MAENDELEO YA MWANAFUNZI KITAALUMA";
             const leo = new Date().toLocaleDateString('sw-TZ');
             const rowsHtml = k.items.map(it => {
                 const subPeers = wanafunzi.filter(p => p.kidato === w.kidato && p.nidhamu === "Anasoma")
@@ -1125,7 +1174,7 @@
                 </div>
                 <div class="a4-two-col">
                     <div class="a4-subbox"><strong>Maoni ya Mwalimu wa Darasa:</strong><br>Aendelee kuongeza bidii katika masomo yake.<br>Saini: ________________ Tarehe: ${leo}</div>
-                    <div class="a4-subbox"><strong>Maoni ya Mkuu wa Shule:</strong><br>Mzazi ashirikiane na shule kufuatilia maendeleo.<br>Saini & Muhuri: ________________</div>
+                    <div class="a4-subbox"><strong>Maoni ya Mkuu wa Shule:</strong><br>Mzazi ashirikiane na shule kufuatilia maendeleo.<br>Saini &amp; Muhuri: ________________</div>
                 </div>
                 <div style="border-top:1.5px dashed #666; margin-top:5px; padding-top:4px; font-size:8.5px;">
                     <strong>KIPANDE CHA KUREJESHA SHULENI (PARENT'S RETURN SLIP)</strong><br>
@@ -1147,7 +1196,7 @@
                     `<table><thead><tr><th>CNO</th><th>Jina Kamili</th><th>Kidato</th><th>Hali</th></tr></thead><tbody>` +
                     (susp.map(w => `<tr><td>${w.id}</td><td>${w.jina}</td><td>${w.kidato}</td><td>${w.nidhamu}</td></tr>`).join("") || `<tr><td colspan="4">Hakuna mwanafunzi aliyesitishwa.</td></tr>`) + `</tbody></table>`;
             } else if (type === "4") {
-                area.innerHTML = `<h4>Orodha ya Walimu & Mgawanyo wa Masomo (${walimu.length})</h4>` +
+                area.innerHTML = `<h4>Orodha ya Walimu &amp; Mgawanyo wa Masomo (${walimu.length})</h4>` +
                     `<table><thead><tr><th>Jina la Mwalimu</th><th>Somo</th><th>Darasa</th><th>Mwalimu wa Darasa</th></tr></thead><tbody>` +
                     walimu.map(m => `<tr><td>${m.jina}</td><td>${jinaKamiliSomo(m.somo)}</td><td>${m.darasa}</td><td>${m.classTeacher}</td></tr>`).join("") + `</tbody></table>`;
             } else {
@@ -1155,7 +1204,7 @@
             }
         }
         function anaRuhusaClearance(kitengoKey) {
-            const role = pataCheoChaAliyeingia();
+            const role = localStorage.getItem('sangabuye_active_role') || "";
             if (role === "Mkuu wa Shule") return true;
             const ramani = {
                 taaluma: "Mtaaluma", maabara: "Maabara", mkutubi: "Mkutubi",
@@ -1208,14 +1257,14 @@
                 <table><thead><tr><th>Kitengo / Idara</th><th>Hali</th><th class="no-print">Saini ya Kitengo</th><th>Uthibitisho</th></tr></thead><tbody>${rows}</tbody></table>
                 <div style="margin-top:15px; border:1px solid #cbd5e0; padding:12px; border-radius:6px;">
                     <strong>9. MAELEZO YA MAKAMU MKUU WA SHULE KWENDA KWA MKUU WA SHULE:</strong>
-                    <textarea id="txtMakamuCl" rows="2" ${disMakamu} placeholder="Makamu Mkuu wa Shule andika maelezo yako hapa..." style="margin-top:5px;">${cl.makamuMaelezo || ''}</textarea>
+                    <textarea id="txtMakamuCl" rows="2" ${disMakamu} style="margin-top:5px;">${cl.makamuMaelezo || ''}</textarea>
                     <button class="btn no-print" ${disMakamu} style="margin-top:6px; padding:5px 10px; font-size:12px;" onclick="hifadhiMaelezoClearance(${idx}, 'makamu')">Hifadhi Maelezo ya Makamu</button>
                 </div>
                 <div style="margin-top:12px; border:1px solid #cbd5e0; padding:12px; border-radius:6px;">
-                    <strong>10. MAELEZO YA MWISHO & MUHURI WA MKUU WA SHULE:</strong>
-                    <textarea id="txtMkuuCl" rows="2" ${disMkuu} placeholder="Mkuu wa Shule andika maelezo ya mwisho hapa..." style="margin-top:5px;">${cl.mkuuMaelezo || ''}</textarea>
-                    <div class="no-print" style="margin-top:6px; display:flex; gap:8px;">
-                        <button class="btn btn-green" ${disMkuu} style="padding:5px 10px; font-size:12px;" onclick="hifadhiMaelezoClearance(${idx}, 'mkuu')">Hifadhi & Gonga Muhuri wa Mkuu wa Shule</button>
+                    <strong>10. MAELEZO YA MWISHO &amp; MUHURI WA MKUU WA SHULE:</strong>
+                    <textarea id="txtMkuuCl" rows="2" ${disMkuu} style="margin-top:5px;">${cl.mkuuMaelezo || ''}</textarea>
+                    <div class="no-print" style="margin-top:6px;">
+                        <button class="btn btn-green" ${disMkuu} style="padding:5px 10px; font-size:12px;" onclick="hifadhiMaelezoClearance(${idx}, 'mkuu')">Hifadhi &amp; Gonga Muhuri wa Mkuu wa Shule</button>
                     </div>
                     <div style="margin-top:10px; text-align:right;">
                         ${cl.muhuriMkuu ? `<div class="official-stamp">SHULE YA SEKONDARI SANGABUYE<br>S.L.P 11898, ILEMELA - MWANZA<br>MKUU WA SHULE (APPROVED)</div>` : '<small style="color:#777;">[Muhuri wa Mkuu wa Shule utaonekana hapa ukigongwa]</small>'}
@@ -1263,14 +1312,15 @@
             hifadhiZote();
             document.getElementById('reqPurpose').value = "";
             sasishaMajedwali();
-            alert("Ombi limewasilishwa kwa Mhasibu na Mkuu wa Shule kwa utaratibu wa kiserikali!");
+            alert("Ombi limewasilishwa kwa Mhasibu na Mkuu wa Shule!");
         }
         function badiliPichaProfile(event) {
             const file = event.target.files[0];
             if (!file) return;
+            const saved = JSON.parse(localStorage.getItem('sangabuye_active_user') || '{}');
             const reader = new FileReader();
             reader.onload = e => {
-                localStorage.setItem('sangabuye_profile_pic', e.target.result);
+                if (saved.email) localStorage.setItem('sangabuye_profile_pic_' + saved.email, e.target.result);
                 document.getElementById('topUserPic').src = e.target.result;
                 document.getElementById('profPicLarge').src = e.target.result;
             };
@@ -1312,7 +1362,7 @@
             const tbAlum = document.getElementById('tblAlumniBody');
             if (tbAlum) tbAlum.innerHTML = wahitimu.map(a => `<tr><td>${a.id}</td><td>${a.jina}</td><td>${a.jinsia}</td><td>${a.kidato}</td></tr>`).join("");
             const tbInv = document.getElementById('tblInvBody');
-            if (tbInv) tbInv.innerHTML = invigilators.map(x => `<tr><td>${x.room}</td><td>${x.teacher}</td><td>${x.time}</td></tr>`).join("");
+            if (tbInv) tbInv.innerHTML = invigilators.map(x => `<tr><td>${x.date || '-'}</td><td>${x.time || '-'}</td><td><strong>${x.subject || '-'}</strong></td><td>${x.room}</td><td>${x.teacher}</td><td>____________</td></tr>`).join("");
             const clsMarks = document.getElementById('filterMarksClass').value;
             document.getElementById('tblJazaAlamaHead').innerHTML = `<tr><th>CNO</th><th>Jina Kamili</th><th>Jinsia</th><th>Hali</th>` +
                 masomoYoteTanzania.map(s => `<th>${jinaKamiliSomo(s)}<br><button type="button" style="font-size:10px; padding:2px 4px;" onclick="badiliKufuliSomo('${s}')">${subjectLocks[s] ? 'Fungua' : 'Funga'}</button></th>`).join("") + `</tr>`;
@@ -1332,16 +1382,18 @@
             const tbIsal = document.getElementById('tblCaIsalBody');
             if (tbIsal) {
                 const isalList = wanafunzi.map((w, idx) => ({ w, idx })).filter(o => o.w.kidato === clsIsal);
-                tbIsal.innerHTML = isalList.map(({ w, idx }) => `
-                    <tr>
+                tbIsal.innerHTML = isalList.map(({ w, idx }, n) => {
+                    const subNames = Object.keys(w.alama).filter(s => Number(w.alama[s]) > 0).map(s => jinaKamiliSomo(s)).join(", ") || "-";
+                    return `<tr>
                         <td class="no-print"><input type="checkbox" ${w.selectedForExam ? 'checked' : ''} ${w.nidhamu !== 'Anasoma' ? 'disabled' : ''} onchange="wanafunzi[${idx}].selectedForExam=this.checked; hifadhiZote(); sasishaMajedwali();" style="width:auto;"></td>
-                        <td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td>
-                        <td><input type="number" value="${w.caScore || 0}" onchange="wanafunzi[${idx}].caScore=this.value; hifadhiZote();" style="width:65px; padding:4px;"></td>
-                        <td>${w.selectedForExam ? '<span class="badge-open">Amechaguliwa (ISAL)</span>' : 'Hajachaguliwa'}</td>
-                    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;">Hakuna wanafunzi katika ${clsIsal}.</td></tr>`;
+                        <td>${n + 1}</td><td><strong>${w.id}</strong></td><td>${w.jina}</td><td>${w.jinsia}</td><td>${subNames}</td>
+                        <td><input type="number" value="${w.caScore || 0}" onchange="wanafunzi[${idx}].caScore=this.value; hifadhiZote();" style="width:60px; padding:3px;"></td>
+                        <td>____________</td>
+                    </tr>`;
+                }).join("") || `<tr><td colspan="8" style="text-align:center;">Hakuna wanafunzi katika ${clsIsal}.</td></tr>`;
             }
             const examOpts = mitihani.map(ex => `<option value="${ex.jina}">${ex.jina} (${ex.kidato})</option>`).join("");
-            ['activeExamMarksSelect', 'mergeExam1', 'mergeExam2'].forEach(id => {
+            ['tplExamSelect', 'activeExamMarksSelect', 'mergeExam1', 'mergeExam2'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.innerHTML = examOpts;
             });
@@ -1361,11 +1413,7 @@
                 document.getElementById('bajetiTotal').innerText = sum.toLocaleString();
             }
             const tbReq = document.getElementById('tblMaombiBody');
-            if (tbReq) {
-                tbReq.innerHTML = maombiFedha.map(r => {
-                    return `<tr><td>${r.tarehe}</td><td>${r.sababu}</td><td>${r.kiasi.toLocaleString()}</td><td>${r.mhasibu}</td><td>${r.mkuu}</td></tr>`;
-                }).join("");
-            }
+            if (tbReq) tbReq.innerHTML = maombiFedha.map(r => `<tr><td>${r.tarehe}</td><td>${r.sababu}</td><td>${r.kiasi.toLocaleString()}</td><td>${r.mhasibu}</td><td>${r.mkuu}</td></tr>`).join("");
         }
         window.onload = function() {
             pakiaWasifuAliyeingia();
@@ -1374,3 +1422,6 @@
     </script>
 </body>
 </html>
+
+
+      
