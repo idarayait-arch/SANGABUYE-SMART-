@@ -69,12 +69,12 @@
         <div class="content">
             <div id="secHome" class="sec active">
                 <div class="cards">
-                    <div class="card"><h4>Wanafunzi Kwenye Mfumo</h4><div class="num" id="stStds">0</div></div>
+                    <div class="card"><h4>Masomo Niliyopangiwa</h4><div class="num" id="stLoad">0</div></div>
                     <div class="card" style="border-top-color:#38a169;"><h4>Mitihani Iliyosajiliwa</h4><div class="num" id="stExams">0</div></div>
                     <div class="card" style="border-top-color:#dd6b20;"><h4>Ratiba Zilizotumwa</h4><div class="num" id="stSched">0</div></div>
                     <div class="card" style="border-top-color:#805ad5;"><h4>Ujumbe wa Idara</h4><div class="num" id="stBus">0</div></div>
                 </div>
-                <h3>Mgawanyo wa Masomo &amp; Madarasa (Kutoka kwa Mtaaluma)</h3>
+                <h3>Mgawanyo Wangu wa Masomo &amp; Madarasa (Kutoka kwa Mtaaluma)</h3>
                 <table>
                     <thead><tr><th>Mwalimu</th><th>Somo (Jina Kamili)</th><th>Kidato</th><th>Mwalimu wa Darasa</th></tr></thead>
                     <tbody id="tblMyLoad"></tbody>
@@ -211,6 +211,15 @@
             $id('topUserName').innerText = u.name || "";
             $id('topUserRole').innerText = u.role ? u.role + " (S1912)" : "";
         }
+        function pataMgawanyoWangu() {
+            const u = JSON.parse(localStorage.getItem('sangabuye_active_user') || '{}');
+            const jina = String(u.name || "").trim().toLowerCase();
+            if (!jina) return [];
+            return pataList('sangabuye_teachers').filter(t => {
+                const tj = String(t.jina || "").trim().toLowerCase();
+                return tj === jina || tj.includes(jina) || jina.includes(tj);
+            });
+        }
         function pataWanafunzi() {
             return pataList('sangabuye_students').sort((a, b) => {
                 if (a.jinsia === "F" && b.jinsia !== "F") return -1;
@@ -224,10 +233,22 @@
             if (found && found.hali === "Limefungwa") return "Dirisha la mtihani huu limefungwa.";
             return "";
         }
+        function ruhusaSomoDarasa(cls, sub) {
+            const yangu = pataMgawanyoWangu();
+            if (yangu.length === 0) return "Mtaaluma bado hajakusajili wala kukupangia somo/darasa.";
+            if (!yangu.some(t => t.darasa === cls && t.somo === sub)) return `Hujapangiwa kufundisha ${jinaSomo(sub)} katika ${cls}.`;
+            return "";
+        }
         function jazaJedwaliMwalimu() {
             const examName = $id('tExamSel').value;
             const cls = $id('tClassSel').value;
             const sub = $id('tSubSel').value;
+            const kizuizi = ruhusaSomoDarasa(cls, sub);
+            if (kizuizi) {
+                $id('tLockNotice').innerHTML = `<span class="badge-lock">${kizuizi}</span>`;
+                $id('tblTeacherMarks').innerHTML = `<tr><td colspan="5">${kizuizi}</td></tr>`;
+                return;
+            }
             const sababu = dirishaLimefungwa(examName, sub);
             $id('tLockNotice').innerHTML = sababu
                 ? `<span class="badge-lock">${sababu}</span>`
@@ -245,6 +266,8 @@
             const examName = $id('tExamSel').value;
             const cls = $id('tClassSel').value;
             const sub = $id('tSubSel').value;
+            const kizuizi = ruhusaSomoDarasa(cls, sub);
+            if (kizuizi) return alert(kizuizi);
             if (!examName) return alert("Chagua mtihani kwanza.");
             const scores = pataObj('sangabuye_exam_scores');
             let csv = `MTIHANI,"${examName}",KITUO,S1912,DARASA,"${cls}"\nCNO,JINA_KAMILI,JINSIA,KIDATO,${sub}\n`;
@@ -275,7 +298,7 @@
                     if (std && std.nidhamu === "Anasoma") {
                         for (let c = 4; c < headers.length; c++) {
                             const sub = headers[c];
-                            if (majinaMasomo[sub] && cols[c] !== "" && !dirishaLimefungwa(examName, sub)) {
+                            if (majinaMasomo[sub] && cols[c] !== "" && !ruhusaSomoDarasa(std.kidato, sub) && !dirishaLimefungwa(examName, sub)) {
                                 const val = parseInt(cols[c], 10);
                                 std.alama = std.alama || {};
                                 std.alama[sub] = val;
@@ -295,9 +318,10 @@
         }
         function hifadhiNaTumaTaaluma() {
             const examName = $id('tExamSel').value;
+            const cls = $id('tClassSel').value;
             const sub = $id('tSubSel').value;
-            const sababu = dirishaLimefungwa(examName, sub);
-            if (sababu) return alert(sababu);
+            const kizuizi = ruhusaSomoDarasa(cls, sub) || dirishaLimefungwa(examName, sub);
+            if (kizuizi) return alert(kizuizi);
             const stds = pataList('sangabuye_students');
             const scores = pataObj('sangabuye_exam_scores');
             document.querySelectorAll('.tm-inp').forEach(inp => {
@@ -370,16 +394,17 @@
             sasishaYote();
         }
         function sasishaYote() {
+            const yangu = pataMgawanyoWangu();
             const stds = pataWanafunzi();
-            const teachers = pataList('sangabuye_teachers');
             const exams = pataList('sangabuye_exams');
             const broadcasts = pataList('sangabuye_broadcasts');
             const bus = window.SangabuyeBus.read();
-            $id('stStds').innerText = stds.length;
+            $id('stLoad').innerText = yangu.length;
             $id('stExams').innerText = exams.length;
             $id('stSched').innerText = broadcasts.length;
             $id('stBus').innerText = bus.length;
-            $id('tblMyLoad').innerHTML = teachers.map(t => `<tr><td>${t.jina}</td><td>${jinaSomo(t.somo)}</td><td>${t.darasa}</td><td>${t.classTeacher}</td></tr>`).join("") || `<tr><td colspan="4">Hakuna mgawanyo bado.</td></tr>`;
+            $id('tblMyLoad').innerHTML = yangu.map(t => `<tr><td>${t.jina}</td><td>${jinaSomo(t.somo)}</td><td>${t.darasa}</td><td>${t.classTeacher}</td></tr>`).join("")
+                || `<tr><td colspan="4">Mtaaluma bado hajakusajili wala kukupangia somo/darasa.</td></tr>`;
             if ($id('tSubSel').options.length === 0) $id('tSubSel').innerHTML = misimboMasomo.map(c => `<option value="${c}">${jinaSomo(c)}</option>`).join("");
             const curEx = $id('tExamSel').value;
             $id('tExamSel').innerHTML = exams.map(e => `<option value="${e.jina}">${e.jina} (${e.kidato})</option>`).join("");
