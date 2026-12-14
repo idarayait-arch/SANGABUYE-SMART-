@@ -6,32 +6,32 @@
     <title>SANGABUYE SMART - Mfumo wa Shule (S1912)</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f2942; margin: 0; padding: 0; color: #333; }
-        .auth-wrapper { max-width: 430px; margin: 45px auto; background: #ffffff; padding: 32px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-        .school-header { text-align: center; border-bottom: 2px solid #edf2f7; padding-bottom: 15px; margin-bottom: 20px; }
+        .auth-wrapper { max-width: 430px; margin: 40px auto; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .school-header { text-align: center; border-bottom: 2px solid #edf2f7; padding-bottom: 14px; margin-bottom: 18px; }
         .school-header h1 { color: #1a365d; margin: 0; font-size: 24px; letter-spacing: 1px; }
         .school-header p { margin: 4px 0; font-size: 13px; color: #4a5568; }
         .motto { font-style: italic; color: #2b6cb0 !important; font-weight: bold; }
-        label { display: block; margin-top: 14px; font-weight: 600; font-size: 14px; color: #2d3748; }
-        input, select { width: 100%; padding: 11px; margin-top: 5px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-        input:focus { border-color: #2b6cb0; outline: none; }
+        label { display: block; margin-top: 12px; font-weight: 600; font-size: 13.5px; color: #2d3748; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        input:focus, select:focus { border-color: #2b6cb0; outline: none; }
         .pass-container { position: relative; display: flex; align-items: center; }
         .pass-container input { padding-right: 40px; }
-        .eye-icon { position: absolute; right: 12px; top: 15px; cursor: pointer; font-size: 18px; user-select: none; color: #4a5568; }
-        .btn { width: 100%; padding: 12px; margin-top: 18px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .eye-icon { position: absolute; right: 12px; top: 14px; cursor: pointer; font-size: 18px; user-select: none; color: #4a5568; }
+        .btn { width: 100%; padding: 12px; margin-top: 16px; border: none; border-radius: 6px; font-size: 14.5px; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .btn-primary { background-color: #1a365d; color: white; }
         .btn-primary:hover { background-color: #2b6cb0; }
         .btn-secondary { background-color: #edf2f7; color: #1a365d; margin-top: 10px; }
-        .links-row { display: flex; justify-content: space-between; margin-top: 12px; font-size: 13px; }
+        .links-row { display: flex; justify-content: flex-end; margin-top: 10px; font-size: 13px; }
         .links-row a { color: #2b6cb0; text-decoration: none; cursor: pointer; font-weight: 600; }
         .hidden { display: none !important; }
         .alert-box { padding: 12px; border-radius: 6px; margin-top: 15px; font-size: 13px; background: #ebf8ff; color: #2c5282; border-left: 4px solid #3182ce; }
-        .dashboard { max-width: 1150px; margin: 20px auto; background: #f7fafc; min-height: 90vh; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
-        .topbar { background: #1a365d; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
-        .content { padding: 25px; }
-        table { width: 100%; border-collapse: collapse; background: white; margin-top: 15px; border-radius: 8px; overflow: hidden; }
-        th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+        .dashboard { max-width: 1180px; margin: 20px auto; background: #f7fafc; min-height: 90vh; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .topbar { background: #1a365d; color: white; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .content { padding: 22px; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 14px; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px; border: 1px solid #e2e8f0; text-align: left; font-size: 13.5px; }
         th { background: #2b6cb0; color: white; }
-        .btn-sm { padding: 7px 10px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; color: white; margin-right: 4px; margin-bottom: 4px; font-weight: bold; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; color: white; margin-right: 4px; margin-bottom: 4px; font-weight: bold; }
         .bg-green { background: #38a169; }
         .bg-whatsapp { background: #25D366; }
         .bg-sms { background: #3182ce; }
@@ -39,8 +39,6 @@
     </style>
 </head>
 <body>
-
-    <!-- 1. UKURASA WA KUINGIA (LOGIN) -->
     <div id="loginView" class="auth-wrapper">
         <div class="school-header">
             <h1>SANGABUYE SMART</h1>
@@ -48,170 +46,124 @@
             <p>S.L.P 11898, Ilemela - Mwanza</p>
             <p class="motto">"Elimu kwa Ukombozi"</p>
         </div>
-
         <label>Namba ya Simu au Barua Pepe (Email):</label>
         <input type="text" id="loginId" placeholder="Ingiza namba ya simu au barua pepe">
-
         <label>Nenosiri (Password):</label>
         <div class="pass-container">
             <input type="password" id="loginPass" placeholder="Ingiza nenosiri lako">
-            <span class="eye-icon" onclick="onyeshaFichaPass('loginPass', this)" title="Onyesha/Ficha Nenosiri">👁️</span>
+            <span class="eye-icon" onclick="onyeshaFichaPass('loginPass', this)">👁️</span>
         </div>
-
-        <div class="links-row">
-            <span></span>
-            <a onclick="onyeshaSehemu('forgotView')">Umesahau Nenosiri?</a>
-        </div>
-
+        <div class="links-row"><a onclick="onyeshaSehemu('forgotView')">Umesahau Nenosiri?</a></div>
         <button class="btn btn-primary" onclick="fanyaLogin()">INGIA KWENYE MFUMO</button>
         <button class="btn btn-secondary" onclick="onyeshaSehemu('registerView')">Mtumiaji Mpya? Jisajili Hapa</button>
     </div>
 
-    <!-- 2. UKURASA WA KUJISAJILI MWENYEWE (IDARA ZOTE 15) -->
     <div id="registerView" class="auth-wrapper hidden">
         <div class="school-header">
             <h1>USAJILI WA MTUMIAJI</h1>
-            <p>SANGABUYE SMART - Ilemela, Mwanza</p>
+            <p>SANGABUYE SMART - Idara &amp; Vitengo Vyote 15</p>
         </div>
-
         <label>Jina Kamili:</label>
         <input type="text" id="regName" placeholder="Andika jina kamili">
-
-        <label>Namba ya Simu (SMS & WhatsApp):</label>
+        <label>Namba ya Simu (SMS &amp; WhatsApp):</label>
         <input type="tel" id="regPhone" placeholder="Mfano: 0754000000">
-
         <label>Barua Pepe (Email):</label>
         <input type="email" id="regEmail" placeholder="Andika barua pepe yako">
-
-        <label>Idara / Cheo Unachoomba:</label>
+        <label>Idara / Cheo Unachoomba (Aina 15):</label>
         <select id="regRole">
-            <option value="Mtaaluma">Mtaaluma (Academic Office)</option>
-            <option value="Mkuu wa Shule">Mkuu wa Shule</option>
-            <option value="Makamu Mkuu">Makamu wa Mkuu wa Shule</option>
-            <option value="Mhasibu">Mhasibu (Fedha & Stoo)</option>
-            <option value="Maabara">Mkuu wa Maabara</option>
-            <option value="Mkutubi">Mkutubi (Library)</option>
-            <option value="Mlezi Kambi na Hostel">Mlezi wa Kambi ya Masomo na Hostel</option>
-            <option value="Nidhamu">Mwalimu wa Nidhamu</option>
-            <option value="Mazingira">Mwalimu wa Mazingira</option>
-            <option value="Michezo">Mwalimu wa Michezo</option>
-            <option value="Mwalimu">Mwalimu (Staff)</option>
-            <option value="Mwanafunzi">Mwanafunzi</option>
-            <option value="Mzazi">Mzazi / Mlezi</option>
-        </select>
-
-        <label>Tengeneza Nenosiri:</label>
-        <div class="pass-container">
-            <input type="password" id="regPass" placeholder="Weka nenosiri imara">
-            <span class="eye-icon" onclick="onyeshaFichaPass('regPass', this)">👁️</span>
-        </div>
-
-        <button class="btn btn-primary" onclick="tumaMaombiUsajili()">TUMA MAOMBI YA USAJILI</button>
-        <button class="btn btn-secondary" onclick="onyeshaSehemu('loginView')">Rudi Kwenye Login</button>
-    </div>
-
-    <!-- 3. UKURASA WA OTP (KUSAHAU NENOSIRI) -->
-    <div id="forgotView" class="auth-wrapper hidden">
+            <option value="Mkuu wa Shule">1. Mkuu wa Shule</option>
+            <option value="Makamu Mkuu">2. Makamu Mkuu wa Shule</option>
+            <option value="Mtaaluma">3. Mtaaluma (Academic Office)</option>
+            <option value="Mhasibu">4. Mhasibu (Fedha &amp; Stoo)</option>
+            <option value="Nidhamu">5. Mwalimu wa Nidhamu</option>
+            <option value="Maabara">6. Mkuu wa Maabara</option>
+            <option value="Mkutubi">7. Mkutubi (Library)</option>
+            <option value="Mlezi Kambi na Hostel">8. Mlezi wa Kambi ya Masomo na Hostel</option>
+            <option value="Mazingira">9. Mwalimu wa Mazingira</option>
+            <option value="Michezo">10. Mwalimu wa Michezo</option>
+            <option value="Mwalimu">11. Mwalimu (Staff)</option>
+            <option value="Mwanafunzi">12. Mwanafunzi</option>
+            <option value="Mzazi">13. Mzazi / Mlezi</option>
+            <option value="Bodi ya Shule">14. Mjumbe wa Bodi ya Shule</option>
+            <option value="IT">15. Msimamizi wa Mfumo (IT)</option>
+                <div id="forgotView" class="auth-wrapper hidden">
         <div class="school-header">
             <h1>RUDISHA NENOSIRI (OTP)</h1>
             <p>SANGABUYE SMART</p>
         </div>
-
         <div id="stepRequestOtp">
             <label>Weka Namba ya Simu au Email Iliyosajiliwa:</label>
             <input type="text" id="otpTarget" placeholder="Namba ya simu au barua pepe">
             <button class="btn btn-primary" onclick="tengenezaNaTumaOtp()">TUMA NAMBA YA OTP</button>
         </div>
-
         <div id="stepVerifyOtp" class="hidden">
             <div class="alert-box" id="otpStatusMsg"></div>
             <label>Ingiza Namba ya OTP (Tarakimu 6):</label>
             <input type="text" id="otpInput" placeholder="Ingiza tarakimu 6 za OTP" maxlength="6">
-
             <label>Weka Nenosiri Jipya:</label>
             <div class="pass-container">
                 <input type="password" id="newPass" placeholder="Nenosiri jipya">
                 <span class="eye-icon" onclick="onyeshaFichaPass('newPass', this)">👁️</span>
             </div>
-
             <label>Thibitisha Nenosiri Jipya:</label>
             <div class="pass-container">
                 <input type="password" id="confirmNewPass" placeholder="Rudia nenosiri jipya">
                 <span class="eye-icon" onclick="onyeshaFichaPass('confirmNewPass', this)">👁️</span>
             </div>
-
-            <button class="btn btn-primary" onclick="thibitishaOtpNaBadiliPass()">THIBITISHA & BADILI NENOSIRI</button>
+            <button class="btn btn-primary" onclick="thibitishaOtpNaBadiliPass()">THIBITISHA &amp; BADILI NENOSIRI</button>
         </div>
-
         <button class="btn btn-secondary" onclick="onyeshaSehemu('loginView')">Rudi Kwenye Login</button>
     </div>
-    <!-- 4. DASHIBODI YA IT -->
+
     <div id="itDashboardView" class="dashboard hidden">
         <div class="topbar">
+            <div><strong>SANGABUYE SMART (S1912)</strong> | Paneli ya Msimamizi wa Mfumo (IT)</div>
             <div>
-                <strong>SANGABUYE SMART (S1912)</strong> | Paneli ya Msimamizi wa Mfumo (IT)
-            </div>
-            <div>
-                <button class="btn-sm bg-green" onclick="window.location.href='taaluma.html'">Fungua Ofisi ya Mtaaluma</button>
+                <button class="btn-sm bg-green" onclick="window.location.href='taaluma.html'">Taaluma</button>
+                <button class="btn-sm bg-sms" onclick="window.location.href='mwalimu.html'">Mwalimu</button>
                 <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
             </div>
         </div>
-
         <div class="content">
-            <h2 style="color:#1a365d; margin-top:0;">Usimamizi na Uthibitisho wa Watumiaji (Idara Zote 15)</h2>
-            <p style="font-size:14px; color:#4a5568;">Thibitisha usajili wa watumiaji wapya na tuma taarifa moja kwa moja kupitia <strong>WhatsApp</strong>, <strong>Email</strong>, au <strong>SMS</strong>.</p>
-
+            <h2 style="color:#1a365d; margin-top:0;">Usimamizi na Uthibitisho wa Watumiaji (Idara &amp; Vitengo 15)</h2>
+            <p style="font-size:13.5px; color:#4a5568;">Thibitisha usajili wa watumiaji wapya. Akishathibitishwa na kuingia, mfumo unampeleka moja kwa moja kwenye faili la idara yake.</p>
             <table>
                 <thead>
                     <tr>
                         <th>Jina Kamili</th>
                         <th>Mawasiliano</th>
-                        <th>Idara / Cheo</th>
+                        <th>Idara / Kitengo</th>
+                        <th>Ukurasa Wake</th>
                         <th>Hali</th>
                         <th>Hatua za IT</th>
                     </tr>
                 </thead>
                 <tbody id="itUsersTable"></tbody>
             </table>
-
-            <div class="alert-box" style="margin-top:25px;">
+            <div class="alert-box" style="margin-top:20px;">
                 <strong>Foleni ya SMS za Kawaida (SMS Gateway):</strong>
                 <ul id="smsQueueList" style="margin-top:8px; padding-left:20px;"></ul>
             </div>
         </div>
     </div>
-
-    <!-- 5. DASHIBODI YA IDARA ZINGINE (ZINAZOSOMA WANAFUNZI KUTOKA KWA MTAALUMA) -->
-    <div id="generalUserView" class="dashboard hidden">
-        <div class="topbar">
-            <div>
-                <strong>SANGABUYE SMART (S1912)</strong> | <span id="welcomeUserBanner"></span>
-            </div>
-            <button class="btn-sm" style="background:#e53e3e;" onclick="tokaMfumo()">Toka (Logout)</button>
-        </div>
-        <div class="content">
-            <h2 id="userRoleHeading" style="color:#1a365d; margin-top:0;">Ofisi ya Idara</h2>
-            <p id="roleDescription" style="color:#4a5568; font-size:14px;"></p>
-
-            <div class="alert-box">
-                <strong>Muunganisho na Ofisi ya Mtaaluma:</strong> Orodha iliyo hapa chini inasoma moja kwa moja wanafunzi waliosajiliwa na Mtaaluma (Kituo S1912). Moduli kamili ya idara yako itaunganishwa hapa hatua inayofuata.
-            </div>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Namba (S1912)</th>
-                        <th>Jina Kamili la Mwanafunzi</th>
-                        <th>Jinsia</th>
-                        <th>Kidato</th>
-                        <th>Hali ya Usajili (Taaluma)</th>
-                    </tr>
-                </thead>
-                <tbody id="sharedStudentsTable"></tbody>
-            </table>
-        </div>
-    </div>
     <script>
+        const kurasaZaIdara = {
+            "Mkuu wa Shule": "mkuu.html",
+            "Makamu Mkuu": "makamu.html",
+            "Mtaaluma": "taaluma.html",
+            "Mhasibu": "mhasibu.html",
+            "Nidhamu": "nidhamu.html",
+            "Maabara": "maabara.html",
+            "Mkutubi": "mkutubi.html",
+            "Mlezi Kambi na Hostel": "hostel.html",
+            "Mazingira": "mazingira.html",
+            "Michezo": "michezo.html",
+            "Mwalimu": "mwalimu.html",
+            "Mwanafunzi": "mwanafunzi.html",
+            "Mzazi": "mzazi.html",
+            "Bodi ya Shule": "bodi.html"
+        };
+
         let mfumoUsers = JSON.parse(localStorage.getItem('sangabuye_users')) || [];
         if (!mfumoUsers.find(u => u.email === "it@sangabuye.ac.tz")) {
             mfumoUsers.push({
@@ -224,28 +176,6 @@
             });
             localStorage.setItem('sangabuye_users', JSON.stringify(mfumoUsers));
         }
-
-        const wanafunziKutokaTaaluma = JSON.parse(localStorage.getItem('sangabuye_students')) || [
-            { id: "S1912/0056/2026", jina: "JUMA RAMADHANI RAJABU", jinsia: "M", kidato: "Kidato cha 3", nidhamu: "Anasoma" },
-            { id: "S1912/0002/2026", jina: "AISHA SAIDI MBARUKU", jinsia: "F", kidato: "Kidato cha 3", nidhamu: "Anasoma" },
-            { id: "S1912/0014/2026", jina: "BARAKA JOHN MWAKIPESILE", jinsia: "M", kidato: "Kidato cha 3", nidhamu: "Amesitishwa" },
-            { id: "S1912/0031/2026", jina: "ESTHER EMMANUEL NDOSI", jinsia: "F", kidato: "Kidato cha 3", nidhamu: "Anasoma" }
-        ];
-
-        const maelezoYaIdara = {
-            "Mkuu wa Shule": "Unasoma taarifa zote za shule (Taaluma, Fedha, Nidhamu, Stoo, na Idhini ya Maombi).",
-            "Makamu Mkuu": "Unasimamia utendaji wa kila siku, ratiba, na nidhamu ya wanafunzi na watumishi.",
-            "Mhasibu": "Hapa utapokea michango ya wanafunzi hawa, kusimamia stoo, bajeti ya taaluma, na ripoti za A4.",
-            "Maabara": "Hapa utarekodi vifaa vya maabara, kemikali, na fidia ya vifaa vilivyoharibiwa kwa ajili ya Clearance.",
-            "Mkutubi": "Hapa utasimamia uazimaji wa vitabu vya maktaba na kuidhinisha Clearance ya mwanafunzi.",
-            "Mlezi Kambi na Hostel": "Hapa utapanga vyumba, mahudhurio ya bweni/kambi, na kuidhinisha Clearance.",
-            "Nidhamu": "Hapa utarekodi mienendo ya wanafunzi na kusitisha masomo (taarifa inaenda moja kwa moja kwa Mtaaluma).",
-            "Mazingira": "Hapa utasimamia usafi, vifaa vya mazingira, na kuidhinisha Clearance ya mwanafunzi.",
-            "Michezo": "Hapa utasimamia vifaa vya michezo, timu za shule, na kuidhinisha Clearance.",
-            "Mwalimu": "Hapa utajaza alama za masomo uliyopangiwa na Mtaaluma na kuona ratiba yako.",
-            "Mwanafunzi": "Hapa utaona matokeo yako ya mitihani, hali ya michango, na Clearance yako.",
-            "Mzazi": "Hapa utaona ripoti za maendeleo ya mwanao, malipo ya ada/michango, na taarifa za nidhamu."
-        };
 
         let smsQueue = JSON.parse(localStorage.getItem('sangabuye_sms_queue')) || [];
         let currentOtpData = null;
@@ -262,10 +192,8 @@
         }
 
         function safishaNambaSimu(simu) {
-            let namba = simu.replace(/[^0-9]/g, '');
-            if (namba.startsWith('0')) {
-                namba = '255' + namba.substring(1);
-            }
+            let namba = String(simu || "").replace(/[^0-9]/g, '');
+            if (namba.startsWith('0')) namba = '255' + namba.substring(1);
             return namba;
         }
 
@@ -275,7 +203,7 @@
         }
 
         function onyeshaSehemu(sehemuId) {
-            ['loginView', 'registerView', 'forgotView', 'itDashboardView', 'generalUserView'].forEach(id => {
+            ['loginView', 'registerView', 'forgotView', 'itDashboardView'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
             document.getElementById(sehemuId).classList.remove('hidden');
@@ -287,23 +215,19 @@
             const email = document.getElementById('regEmail').value.trim();
             const role = document.getElementById('regRole').value;
             const pass = document.getElementById('regPass').value.trim();
-
             if (!name || !rawPhone || !email || !pass) {
                 alert("Tafadhali jaza taarifa zote kikamilifu.");
                 return;
             }
-
             const phone = safishaNambaSimu(rawPhone);
             const ipoTayari = mfumoUsers.find(u => u.phone === phone || u.email.toLowerCase() === email.toLowerCase());
             if (ipoTayari) {
                 alert("Namba ya simu au Email hii imeshatumika kujisajili.");
                 return;
             }
-
-            mfumoUsers.push({ name: name, phone: phone, email: email, role: role, pass: pass, status: "Pending" });
+            mfumoUsers.push({ name, phone, email, role, pass, status: "Pending" });
             hifadhiData();
             alert("Hongera " + name + "! Maombi yako yametumwa kwa IT kwa ajili ya uthibitisho.");
-            
             document.getElementById('regName').value = "";
             document.getElementById('regPhone').value = "";
             document.getElementById('regEmail').value = "";
@@ -311,8 +235,7 @@
             onyeshaSehemu('loginView');
         }
 
-
-                function fanyaLogin() {
+        function fanyaLogin() {
             const rawLoginId = document.getElementById('loginId').value.trim();
             const loginPass = document.getElementById('loginPass').value.trim();
             const cleanPhoneLogin = safishaNambaSimu(rawLoginId);
@@ -327,6 +250,7 @@
                 alert("Akaunti yako bado inasubiri uthibitisho wa IT wa Shule ya Sekondari Sangabuye.");
                 return;
             }
+
             localStorage.setItem('sangabuye_active_role', user.role);
             localStorage.setItem('sangabuye_active_user', JSON.stringify({
                 name: user.name,
@@ -335,57 +259,42 @@
                 email: user.email
             }));
 
-            const kurasaZaIdara = {
-                "Mtaaluma": "taaluma.html",
-                "Mwalimu": "mwalimu.html"
-            };
-
             if (user.role === "IT") {
                 onyeshaSehemu('itDashboardView');
                 onyeshaOrodhaYaIT();
-            } else if (kurasaZaIdara[user.role]) {
-                window.location.href = kurasaZaIdara[user.role];
-            } else {
-                onyeshaSehemu('generalUserView');
-                document.getElementById('welcomeUserBanner').innerText = user.name + " (" + user.role + ")";
-                document.getElementById('userRoleHeading').innerText = "Ofisi ya " + user.role + " - SANGABUYE SMART";
-                document.getElementById('roleDescription').innerText = maelezoYaIdara[user.role] || "";
-                const wanafunziHai = JSON.parse(localStorage.getItem('sangabuye_students')) || [];
-                const tbody = document.getElementById('sharedStudentsTable');
-                tbody.innerHTML = wanafunziHai.map(w => `
-                    <tr>
-                        <td><strong>${w.id}</strong></td>
-                        <td>${w.jina}</td>
-                        <td>${w.jinsia}</td>
-                        <td>${w.kidato}</td>
-                        <td>${w.nidhamu}</td>
-                    </tr>
-                `).join("");
+                return;
             }
-        }
 
+            const ukurasa = kurasaZaIdara[user.role];
+            if (!ukurasa) {
+                alert("Idara uliyochagua haijapangiwa ukurasa bado.");
+                return;
+            }
+            window.location.href = ukurasa;
+        }
         function tokaMfumo() {
+            localStorage.removeItem('sangabuye_active_user');
+            localStorage.removeItem('sangabuye_active_role');
             document.getElementById('loginPass').value = "";
             onyeshaSehemu('loginView');
         }
+
         function onyeshaOrodhaYaIT() {
             const tbody = document.getElementById('itUsersTable');
             tbody.innerHTML = "";
-
             mfumoUsers.forEach((u, index) => {
-                if (u.role === "IT") return;
-
-                const statusBadge = u.status === "Approved" 
-                    ? `<span style="color:green; font-weight:bold;">Imethibitishwa</span>` 
+                if (u.email === "it@sangabuye.ac.tz") return;
+                const statusBadge = u.status === "Approved"
+                    ? `<span style="color:green; font-weight:bold;">Imethibitishwa</span>`
                     : `<span style="color:orange; font-weight:bold;">Inasubiri Idhini</span>`;
-
-                const ujumbe = `Habari ${u.name}, akaunti yako ya SANGABUYE SMART (Shule ya Sekondari Sangabuye) kama ${u.role} imethibitishwa na IT. Sasa unaweza kuingia kwenye mfumo.`;
-
+                const ujumbe = `Habari ${u.name}, akaunti yako ya SANGABUYE SMART (S1912) kama ${u.role} imethibitishwa na IT. Sasa unaweza kuingia kwenye mfumo.`;
+                const targetPage = u.role === "IT" ? "index.html (IT)" : (kurasaZaIdara[u.role] || "-");
                 tbody.innerHTML += `
                     <tr>
                         <td><strong>${u.name}</strong></td>
                         <td>Simu: +${u.phone}<br>Email: ${u.email}</td>
                         <td>${u.role}</td>
+                        <td><code>${targetPage}</code></td>
                         <td>${statusBadge}</td>
                         <td>
                             ${u.status === "Pending" ? `<button class="btn-sm bg-green" onclick="thibitishaMtumiaji(${index})">Thibitisha</button>` : ''}
@@ -396,7 +305,6 @@
                     </tr>
                 `;
             });
-
             const queueList = document.getElementById('smsQueueList');
             queueList.innerHTML = smsQueue.length === 0 ? "<li>Hakuna SMS kwenye foleni kwa sasa.</li>" : "";
             smsQueue.forEach(item => {
@@ -413,16 +321,14 @@
 
         function tumaWhatsApp(phone, ujumbe) {
             const cleanPhone = safishaNambaSimu(phone);
-            const url = `https://wa.me{cleanPhone}?text=${encodeURIComponent(ujumbe)}`;
-            window.open(url, '_blank');
+            window.open(`https://wa.me{cleanPhone}?text=${encodeURIComponent(ujumbe)}`, '_blank');
         }
 
         function tumaSMS(phone, ujumbe) {
             const cleanPhone = safishaNambaSimu(phone);
             smsQueue.push({ phone: cleanPhone, msg: ujumbe, status: "Inasubiri Kutumwa na Simu ya IT" });
             hifadhiData();
-            if(document.getElementById('itUsersTable')) onyeshaOrodhaYaIT();
-            
+            if (document.getElementById('itUsersTable')) onyeshaOrodhaYaIT();
             if (/Android|iPhone/i.test(navigator.userAgent)) {
                 window.location.href = `sms:+${cleanPhone}?body=${encodeURIComponent(ujumbe)}`;
             } else {
@@ -432,63 +338,49 @@
 
         function tumaEmail(email, ujumbe) {
             const subject = "Uthibitisho wa Akaunti - SANGABUYE SMART";
-            const gmailUrl = `https://google.com{encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(ujumbe)}`;
-            window.open(gmailUrl, '_blank');
+            window.open(`https://google.com{encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(ujumbe)}`, '_blank');
         }
 
         function tengenezaNaTumaOtp() {
             const rawTarget = document.getElementById('otpTarget').value.trim();
             const cleanTargetPhone = safishaNambaSimu(rawTarget);
             const userIndex = mfumoUsers.findIndex(u => u.phone === cleanTargetPhone || u.email.toLowerCase() === rawTarget.toLowerCase());
-
             if (userIndex === -1) {
                 alert("Namba ya simu au Email hii haijasajiliwa kwenye mfumo.");
                 return;
             }
-
             const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-            currentOtpData = { userIndex: userIndex, code: otpCode, used: false };
-
+            currentOtpData = { userIndex, code: otpCode, used: false };
             const user = mfumoUsers[userIndex];
             const otpMsg = `SANGABUYE SMART: Namba yako ya siri (OTP) ya kubadili nenosiri ni ${otpCode}. Itumie mara moja tu.`;
-
             document.getElementById('stepRequestOtp').classList.add('hidden');
             document.getElementById('stepVerifyOtp').classList.remove('hidden');
-            
-            document.getElementById('otpStatusMsg').innerHTML = `
-                Namba ya OTP imetengenezwa kwa ajili ya <strong>${user.name}</strong>. Chagua njia ya kupokea OTP yako:<br><br>
+            document.getElementById('otpStatusMsg').innerHTML = `Namba ya OTP imetengenezwa kwa ajili ya <strong>${user.name}</strong>:<br><br>
                 <button class="btn-sm bg-whatsapp" onclick="tumaWhatsApp('${user.phone}', '${otpMsg}')">Pokea WhatsApp</button>
                 <button class="btn-sm bg-sms" onclick="tumaSMS('${user.phone}', '${otpMsg}')">Pokea SMS</button>
-                <button class="btn-sm bg-email" onclick="tumaEmail('${user.email}', '${otpMsg}')">Pokea Email</button>
-            `;
+                <button class="btn-sm bg-email" onclick="tumaEmail('${user.email}', '${otpMsg}')">Pokea Email</button>`;
         }
 
         function thibitishaOtpNaBadiliPass() {
             const enteredOtp = document.getElementById('otpInput').value.trim();
             const newPass = document.getElementById('newPass').value.trim();
             const confirmPass = document.getElementById('confirmNewPass').value.trim();
-
             if (!currentOtpData || currentOtpData.used) {
                 alert("OTP hii imeshatumika au haipo. Tafadhali omba mpya.");
                 return;
             }
-
             if (enteredOtp !== currentOtpData.code) {
                 alert("Namba ya OTP uliyoingiza si sahihi!");
                 return;
             }
-
             if (newPass.length < 4 || newPass !== confirmPass) {
                 alert("Hakikisha nenosiri jipya lina herufi/tarakimu zisizopungua 4 na linafanana.");
                 return;
             }
-
             mfumoUsers[currentOtpData.userIndex].pass = newPass;
             currentOtpData.used = true;
             hifadhiData();
-
             alert("Hongera! Nenosiri lako limebadilishwa kikamilifu.");
-
             document.getElementById('otpInput').value = "";
             document.getElementById('newPass').value = "";
             document.getElementById('confirmNewPass').value = "";
@@ -499,3 +391,13 @@
     </script>
 </body>
 </html>
+
+        </select>
+        <label>Tengeneza Nenosiri:</label>
+        <div class="pass-container">
+            <input type="password" id="regPass" placeholder="Weka nenosiri imara">
+            <span class="eye-icon" onclick="onyeshaFichaPass('regPass', this)">👁️</span>
+        </div>
+        <button class="btn btn-primary" onclick="tumaMaombiUsajili()">TUMA MAOMBI YA USAJILI</button>
+        <button class="btn btn-secondary" onclick="onyeshaSehemu('loginView')">Rudi Kwenye Login</button>
+    </div>
